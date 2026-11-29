@@ -83,6 +83,16 @@
   /* ---------- Daftar produk ---------- */
   main { max-width: 1100px; margin: 0 auto; padding: 12px 12px 32px; }
   .info-hasil { font-size: .85rem; color: var(--teks-2); margin: 2px 4px 10px; }
+  .promo {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px; padding: 12px 14px;
+    background: linear-gradient(90deg, #ffb703, #fb8500);
+    color: #1d2733; border-radius: var(--radius);
+    font-weight: 800; font-size: 15px; line-height: 1.3;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .promo svg { width: 24px; height: 24px; flex: none; }
+  @media (min-width: 640px) { .promo { font-size: 17px; padding: 14px 18px; } }
   .grid {
     display: grid; gap: 10px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -179,6 +189,10 @@
 </div>
 
 <main>
+  <div class="promo" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>
+    <span>Gratis pasang AC area Pontianak</span>
+  </div>
   <div class="info-hasil" id="info" aria-live="polite">Memuat produk…</div>
   <div class="grid" id="daftar"></div>
 </main>
