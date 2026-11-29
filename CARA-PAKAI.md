@@ -1,0 +1,75 @@
+# Cara Pakai Katalog Karya Nusa Elektronik
+
+## Isi folder
+
+| File / folder | Gunanya |
+|---|---|
+| `index.html` | Halaman katalog. Tidak perlu diubah. |
+| `produk.csv` | Daftar produk. Edit di Excel. |
+| `foto/` | Tempat semua foto produk. |
+
+## Menambah atau mengubah produk
+
+1. Buka `produk.csv` di Excel.
+2. Tambah satu baris di bawah produk terakhir. Isi kolomnya:
+
+   | Kolom | Contoh | Catatan |
+   |---|---|---|
+   | nama | Kulkas 2 Pintu 300 Liter | Wajib. Baris tanpa nama dilewati. |
+   | merek | LG | |
+   | kategori | Kulkas | Tulis persis sama dengan produk lain di kategori itu. Kategori baru (misalnya "Dispenser") otomatis muncul sebagai tombol filter. |
+   | harga | 4250000 | Angka saja, tanpa titik dan tanpa "Rp". Kosongkan untuk menampilkan "Hubungi kami". |
+   | foto | kulkas-lg-300.jpg | Nama file foto di folder `foto/`. |
+   | keterangan | No frost - hemat listrik | Sebaiknya tanpa tanda koma. |
+   | stok | 3 | Isi **0** untuk menampilkan label "Stok habis". |
+
+3. Simpan dengan **File → Save**. Kalau Excel bertanya soal format, pilih **Keep Current Format / Yes**.
+   Jika memakai **Save As**, pilih jenis **CSV UTF-8 (Comma delimited) (*.csv)**.
+4. Urutan baris di Excel = urutan tampil di katalog (bila pengunjung tidak memilih urutan harga).
+
+Untuk menghapus produk, hapus barisnya. Untuk menandai stok habis, ubah stok jadi `0`.
+
+## Menambah foto
+
+1. Siapkan foto produk, sebaiknya **persegi (1:1)**, latar putih, lebar sekitar **600–800 piksel**.
+   Ukuran file kecil (di bawah 150 KB) supaya cepat dibuka di HP. Foto dari kamera HP bisa diperkecil
+   dulu, misalnya dengan situs squoosh.app.
+2. Beri nama file **huruf kecil, tanpa spasi**, pakai tanda hubung. Contoh: `kulkas-lg-300.jpg`.
+3. Taruh di folder `foto/`.
+4. Tulis nama file yang **persis sama** (termasuk `.jpg` / `.png`) di kolom `foto` pada `produk.csv`.
+
+Kalau fotonya belum ada atau namanya salah ketik, katalog otomatis menampilkan gambar "Foto belum tersedia".
+
+### Nama foto yang sudah disiapkan untuk 12 produk contoh
+
+```
+ac-daikin-05pk.jpg        kulkas-polytron-1pintu.jpg  tv-tcl-32.jpg
+ac-panasonic-1pk.jpg      mc-sanken-8kg.jpg           kipas-miyako-16.jpg
+ac-sharp-15pk.jpg         mc-lg-7kg.jpg               kipas-cosmos-dinding.jpg
+kulkas-sharp-2pintu.jpg   tv-samsung-43.jpg           rc-miyako-18.jpg
+```
+
+## Melihat hasilnya di komputer
+
+Kalau `index.html` dibuka dengan klik dua kali, browser melarang halaman membaca `produk.csv`.
+Halaman akan menampilkan tombol **"Pilih file produk.csv"**. Klik tombol itu dan pilih file
+`produk.csv` untuk melihat pratinjau. Foto tetap tampil dari folder `foto/`.
+
+Supaya terbaca otomatis seperti di website sungguhan, jalankan perintah ini di dalam folder katalog:
+
+```
+python -m http.server 8080
+```
+
+lalu buka `http://localhost:8080` di browser.
+
+## Menaruh katalog di internet
+
+Unggah **seluruh isi folder** (`index.html`, `produk.csv`, dan folder `foto/`) ke hosting statis,
+misalnya Netlify (cukup seret folder ke app.netlify.com/drop), GitHub Pages, atau hosting milik toko.
+Setiap kali `produk.csv` atau foto berubah, unggah ulang file yang berubah itu.
+
+## Mengganti nomor WhatsApp atau nama toko
+
+Buka `index.html` dengan Notepad, cari bagian `Pengaturan toko`, lalu ubah `NOMOR_WA`
+(format 62…, tanpa tanda + dan tanpa 0 di depan).

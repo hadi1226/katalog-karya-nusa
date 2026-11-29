@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Karya Nusa Elektronik — Pontianak</title>
+<meta name="description" content="Katalog elektronik rumah tangga dan AC di Karya Nusa Elektronik, Pontianak. Tanya harga dan stok langsung via WhatsApp.">
+<meta name="theme-color" content="#0b4f8a">
+<style>
+  :root {
+    --biru: #0b4f8a;
+    --biru-tua: #083a66;
+    --hijau-wa: #1fa855;
+    --hijau-wa-tua: #178a45;
+    --merah: #d93025;
+    --teks: #1d2733;
+    --teks-2: #5b6776;
+    --garis: #e3e8ee;
+    --latar: #f3f6f9;
+    --kartu: #ffffff;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--teks);
+    background: var(--latar);
+    line-height: 1.4;
+  }
+
+  /* ---------- Kepala halaman ---------- */
+  header.atas {
+    background: var(--biru);
+    color: #fff;
+    padding: 14px 16px 12px;
+  }
+  .atas .isi { max-width: 1100px; margin: 0 auto; }
+  .atas h1 { margin: 0; font-size: 1.25rem; letter-spacing: .2px; }
+  .atas p { margin: 2px 0 0; font-size: .85rem; opacity: .85; }
+
+  /* ---------- Bilah alat (menempel saat digulir) ---------- */
+  .alat {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--kartu);
+    border-bottom: 1px solid var(--garis);
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .alat .isi { max-width: 1100px; margin: 0 auto; padding: 10px 16px 8px; }
+  .baris-cari { display: flex; gap: 8px; }
+  .kotak-cari { position: relative; flex: 1; min-width: 0; }
+  .kotak-cari svg {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--teks-2); pointer-events: none;
+  }
+  input[type="search"], select {
+    width: 100%; height: 42px;
+    font: inherit; font-size: 16px; /* 16px mencegah zoom otomatis di iPhone */
+    color: var(--teks);
+    border: 1px solid var(--garis); border-radius: 10px;
+    background: var(--latar);
+  }
+  input[type="search"] { padding: 0 12px 0 36px; }
+  input[type="search"]:focus, select:focus { outline: 2px solid var(--biru); outline-offset: -1px; background: #fff; }
+  select { width: auto; max-width: 42%; padding: 0 8px; font-size: 14px; }
+
+  .kategori {
+    display: flex; gap: 8px; overflow-x: auto;
+    margin: 10px -16px 0; padding: 0 16px 4px;
+    scrollbar-width: none;
+  }
+  .kategori::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    font: inherit; font-size: 14px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--garis); background: #fff; color: var(--teks);
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--biru); border-color: var(--biru); color: #fff; }
+
+  /* ---------- Daftar produk ---------- */
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 12px 32px; }
+  .info-hasil { font-size: .85rem; color: var(--teks-2); margin: 2px 4px 10px; }
+  .grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .produk {
+    background: var(--kartu);
+    border-radius: var(--radius);
+    border: 1px solid var(--garis);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .foto {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f7f9fb;
+  }
+  .foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .habis .foto img { filter: grayscale(1); opacity: .55; }
+  .label-habis {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--merah); color: #fff;
+    font-size: 12px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .badan { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
+  .merek { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--biru); }
+  .nama { margin: 2px 0 4px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .harga { font-size: 16px; font-weight: 800; color: var(--teks); margin-bottom: 4px; }
+  .ket {
+    font-size: 12px; color: var(--teks-2); margin: 0 0 10px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .stok { font-size: 12px; color: var(--teks-2); margin-bottom: 8px; }
+  .stok.kosong { color: var(--merah); font-weight: 600; }
+  .tombol-wa {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 8px 6px;
+    background: var(--hijau-wa); color: #fff;
+    border-radius: 9px; text-decoration: none;
+    font-size: 13px; font-weight: 700; text-align: center; line-height: 1.2;
+  }
+  .tombol-wa:hover, .tombol-wa:focus-visible { background: var(--hijau-wa-tua); }
+  .tombol-wa svg { width: 16px; height: 16px; flex: none; }
+  .habis .tombol-wa { background: #fff; color: var(--hijau-wa-tua); border: 1.5px solid var(--hijau-wa); }
+
+  .kosong-hasil, .pesan {
+    text-align: center; color: var(--teks-2);
+    background: var(--kartu); border: 1px dashed var(--garis); border-radius: var(--radius);
+    padding: 28px 16px;
+  }
+  .pesan h2 { color: var(--teks); font-size: 1.05rem; margin: 0 0 6px; }
+  .pesan p { margin: 6px 0; font-size: .9rem; }
+  .pesan label {
+    display: inline-block; margin-top: 10px; cursor: pointer;
+    background: var(--biru); color: #fff; padding: 10px 16px; border-radius: 9px; font-weight: 600;
+  }
+  .pesan input { display: none; }
+
+  footer {
+    text-align: center; font-size: .8rem; color: var(--teks-2);
+    padding: 8px 16px 28px;
+  }
+  footer a { color: var(--biru); }
+</style>
+</head>
+<body>
+
+<header class="atas">
+  <div class="isi">
+    <h1>Karya Nusa Elektronik</h1>
+    <p>Elektronik rumah tangga &amp; AC · Pontianak</p>
+  </div>
+</header>
+
+<div class="alat">
+  <div class="isi">
+    <div class="baris-cari">
+      <div class="kotak-cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="cari" placeholder="Cari produk atau merek…" aria-label="Cari produk" autocomplete="off">
+      </div>
+      <select id="urut" aria-label="Urutkan">
+        <option value="">Urutan</option>
+        <option value="murah">Termurah</option>
+        <option value="mahal">Termahal</option>
+      </select>
+    </div>
+    <div class="kategori" id="kategori" role="group" aria-label="Filter kategori"></div>
+  </div>
+</div>
+
+<main>
+  <div class="info-hasil" id="info" aria-live="polite">Memuat produk…</div>
+  <div class="grid" id="daftar"></div>
+</main>
+
+<footer>
+  Harga dan stok dapat berubah sewaktu-waktu. Hubungi kami via
+  <a href="https://wa.me/6282348740616" target="_blank" rel="noopener">WhatsApp 0823-4874-0616</a>.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ====== Pengaturan toko (boleh diubah) ======
+  var NOMOR_WA   = "6282348740616";
+  var NAMA_TOKO  = "Karya Nusa Elektronik";
+  var FILE_DATA  = "produk.csv";
+  var FOLDER_FOTO = "foto/";
+  // ============================================
+
+  // Gambar pengganti bila foto belum ada
+  var FOTO_PENGGANTI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+    '<rect width="200" height="200" fill="#eef2f6"/>' +
+    '<g fill="none" stroke="#aab4c0" stroke-width="6" stroke-linejoin="round">' +
+    '<rect x="55" y="62" width="90" height="66" rx="8"/>' +
+    '<circle cx="100" cy="95" r="17"/><path d="M78 62l8-12h28l8 12"/></g>' +
+    '<text x="100" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#8a96a3">Foto belum tersedia</text>' +
+    '</svg>'
+  );
+
+  var IKON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+
+  var elDaftar = document.getElementById("daftar");
+  var elInfo = document.getElementById("info");
+  var elCari = document.getElementById("cari");
+  var elUrut = document.getElementById("urut");
+  var elKategori = document.getElementById("kategori");
+
+  var semuaProduk = [];
+  var kategoriAktif = "";
+
+  var formatRupiah = new Intl.NumberFormat("id-ID", {
+    style: "currency", currency: "IDR", minimumFractionDigits: 0, maximumFractionDigits: 0
+  });
+
+  function rupiah(n) { return formatRupiah.format(n).replace(/ /g, " "); }
+
+  function aman(teks) {
+    return String(teks == null ? "" : teks)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // ---------- Membaca CSV (koma atau titik koma, hasil simpan Excel) ----------
+  function bacaCSV(teks) {
+    teks = teks.replace(/^﻿/, "");
+    var barisPertama = teks.split(/\r?\n/)[0] || "";
+    var pemisah = (barisPertama.split(";").length > barisPertama.split(",").length) ? ";" : ",";
+
+    var baris = [], sel = [], nilai = "", dalamKutip = false;
+    for (var i = 0; i < teks.length; i++) {
+      var c = teks[i];
+      if (dalamKutip) {
+        if (c === '"') {
+          if (teks[i + 1] === '"') { nilai += '"'; i++; }
+          else dalamKutip = false;
+        } else nilai += c;
+      } else if (c === '"') dalamKutip = true;
+      else if (c === pemisah) { sel.push(nilai); nilai = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && teks[i + 1] === "\n") i++;
+        sel.push(nilai); baris.push(sel); sel = []; nilai = "";
+      } else nilai += c;
+    }
+    if (nilai !== "" || sel.length) { sel.push(nilai); baris.push(sel); }
+
+    var judul = (baris.shift() || []).map(function (j) { return j.trim().toLowerCase(); });
+    return baris
+      .filter(function (b) { return b.some(function (v) { return v.trim() !== ""; }); })
+      .map(function (b) {
+        var o = {};
+        judul.forEach(function (j, k) { o[j] = (b[k] || "").trim(); });
+        return o;
+      });
+  }
+
+  // "Rp 3.850.000", "3850000", "3,850,000.00" -> 3850000
+  function angka(teks) {
+    var t = String(teks || "").replace(/[.,]\d{1,2}$/, "");
+    var n = parseInt(t.replace(/\D/g, ""), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function siapkan(data) {
+    return data
+      .filter(function (p) { return p.nama; })
+      .map(function (p, i) {
+        var stokTeks = (p.stok || "").trim();
+        return {
+          urutan: i,
+          nama: p.nama,
+          merek: p.merek || "",
+          kategori: p.kategori || "Lainnya",
+          harga: angka(p.harga),
+          foto: p.foto || "",
+          keterangan: p.keterangan || "",
+          stok: stokTeks === "" ? null : angka(stokTeks)
+        };
+      });
+  }
+
+  // ---------- Tampilan ----------
+  function linkWA(p) {
+    var pesan = "Halo " + NAMA_TOKO + ", saya mau tanya produk ini:\n\n" +
+      "*" + p.nama + "*" + (p.merek ? " (" + p.merek + ")" : "") + "\n" +
+      "Harga: " + (p.harga ? rupiah(p.harga) : "-") + "\n\n" +
+      (p.stok === 0 ? "Stoknya sedang habis, kapan kira-kira tersedia lagi?" : "Apakah masih tersedia?");
+    return "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+  }
+
+  function kartu(p) {
+    var habis = p.stok === 0;
+    var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
+    var stok = p.stok === null ? "" :
+      habis ? '<div class="stok kosong">Stok habis</div>' : '<div class="stok">Stok: ' + p.stok + '</div>';
+    return '<article class="produk' + (habis ? " habis" : "") + '">' +
+      '<div class="foto">' +
+        '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" loading="lazy" decoding="async" width="300" height="300">' +
+        (habis ? '<span class="label-habis">Stok habis</span>' : "") +
+      '</div>' +
+      '<div class="badan">' +
+        (p.merek ? '<div class="merek">' + aman(p.merek) + '</div>' : "") +
+        '<h2 class="nama">' + aman(p.nama) + '</h2>' +
+        '<div class="harga">' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
+        (p.keterangan ? '<p class="ket">' + aman(p.keterangan) + '</p>' : "") +
+        stok +
+        '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + 'Tanya via WhatsApp</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function buatChipKategori() {
+    var daftar = [];
+    semuaProduk.forEach(function (p) { if (daftar.indexOf(p.kategori) < 0) daftar.push(p.kategori); });
+    var html = '<button type="button" class="chip" data-kat="" aria-pressed="true">Semua</button>';
+    daftar.forEach(function (k) {
+      html += '<button type="button" class="chip" data-kat="' + aman(k) + '" aria-pressed="false">' + aman(k) + '</button>';
+    });
+    elKategori.innerHTML = html;
+  }
+
+  function tampilkan() {
+    var kata = elCari.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hasil = semuaProduk.filter(function (p) {
+      if (kategoriAktif && p.kategori !== kategoriAktif) return false;
+      var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.keterangan).toLowerCase();
+      return kata.every(function (k) { return gabung.indexOf(k) >= 0; });
+    });
+
+    var urut = elUrut.value;
+    hasil.sort(function (a, b) {
+      if (urut === "murah") return a.harga - b.harga;
+      if (urut === "mahal") return b.harga - a.harga;
+      return a.urutan - b.urutan;
+    });
+
+    if (!hasil.length) {
+      elInfo.textContent = "";
+      elDaftar.innerHTML = '<div class="kosong-hasil" style="grid-column:1/-1">Produk tidak ditemukan. Coba kata lain atau pilih kategori "Semua".</div>';
+      return;
+    }
+    elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "");
+    elDaftar.innerHTML = hasil.map(kartu).join("");
+  }
+
+  // Foto yang gagal dimuat -> pakai gambar pengganti
+  elDaftar.addEventListener("error", function (e) {
+    var img = e.target;
+    if (img.tagName === "IMG" && img.src !== FOTO_PENGGANTI) img.src = FOTO_PENGGANTI;
+  }, true);
+
+  elKategori.addEventListener("click", function (e) {
+    var tombol = e.target.closest(".chip");
+    if (!tombol) return;
+    kategoriAktif = tombol.getAttribute("data-kat");
+    elKategori.querySelectorAll(".chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c === tombol ? "true" : "false");
+    });
+    tampilkan();
+  });
+
+  var jeda;
+  elCari.addEventListener("input", function () { clearTimeout(jeda); jeda = setTimeout(tampilkan, 120); });
+  elUrut.addEventListener("change", tampilkan);
+
+  function mulai(teksCSV) {
+    semuaProduk = siapkan(bacaCSV(teksCSV));
+    buatChipKategori();
+    tampilkan();
+  }
+
+  // Saat file dibuka langsung (klik dua kali), browser memblokir pembacaan produk.csv.
+  // Tampilkan tombol untuk memilih file produk.csv secara manual.
+  function gagalMuat() {
+    elInfo.textContent = "";
+    elDaftar.innerHTML =
+      '<div class="pesan" style="grid-column:1/-1">' +
+        '<h2>Data produk belum terbaca</h2>' +
+        '<p>Browser tidak mengizinkan halaman membaca <b>produk.csv</b> saat dibuka langsung dari komputer.</p>' +
+        '<p>Untuk melihat pratinjau, pilih file produk.csv di bawah ini. Setelah website diunggah ke hosting, data akan terbaca otomatis.</p>' +
+        '<label>Pilih file produk.csv<input type="file" id="pilihCSV" accept=".csv,text/csv"></label>' +
+      '</div>';
+    document.getElementById("pilihCSV").addEventListener("change", function (e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { mulai(r.result); };
+      r.readAsText(f);
+    });
+  }
+
+  fetch(FILE_DATA, { cache: "no-cache" })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.arrayBuffer();
+    })
+    .then(function (buf) {
+      // Excel kadang menyimpan CSV bukan UTF-8; coba UTF-8 dulu, kalau rusak pakai Windows-1252
+      var teks;
+      try { teks = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+      catch (err) { teks = new TextDecoder("windows-1252").decode(buf); }
+      mulai(teks);
+    })
+    .catch(gagalMuat);
+})();
+</script>
+</body>
+</html>
