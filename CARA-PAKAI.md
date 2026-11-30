@@ -40,14 +40,11 @@ Untuk menghapus produk, hapus barisnya. Untuk menandai stok habis, ubah stok jad
 
 Kalau fotonya belum ada atau namanya salah ketik, katalog otomatis menampilkan gambar "Foto belum tersedia".
 
-### Nama foto yang sudah disiapkan untuk 12 produk contoh
+### Contoh nama foto yang sudah dipakai
 
-```
-ac-daikin-05pk.jpg        kulkas-polytron-1pintu.jpg  tv-tcl-32.jpg
-ac-panasonic-1pk.jpg      mc-sanken-8kg.jpg           kipas-miyako-16.jpg
-ac-sharp-15pk.jpg         mc-lg-7kg.jpg               kipas-cosmos-dinding.jpg
-kulkas-sharp-2pintu.jpg   tv-samsung-43.jpg           rc-miyako-18.jpg
-```
+Semua foto AC sudah ada di folder `foto/`, dengan pola `ac-merek-model.jpg`, misalnya
+`ac-gree-gwc-09f5s.jpg` atau `ac-midea-msft-05crn8.jpg`. Ikuti pola yang sama untuk produk baru,
+misalnya `kompor-rinnai-ri-522c.jpg`.
 
 ## Melihat hasilnya di komputer
 

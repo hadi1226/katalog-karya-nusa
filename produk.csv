@@ -1,13 +1,22 @@
 ﻿nama,merek,kategori,harga,foto,keterangan,stok
-AC Split 1/2 PK Standard,Daikin,AC,3850000,ac-daikin-05pk.jpg,Hemat listrik 390 watt - cocok kamar 3x3 m - garansi kompresor 3 tahun,5
-AC Split 1 PK Inverter,Panasonic,AC,5650000,ac-panasonic-1pk.jpg,Teknologi inverter hemat listrik - Nanoe-G penyaring udara - untuk ruang 4x4 m,3
-AC Split 1.5 PK,Sharp,AC,4990000,ac-sharp-15pk.jpg,Pendinginan cepat Jet Stream - cocok ruang tamu 5x4 m,0
-Kulkas 2 Pintu 236 Liter,Sharp,Kulkas,3450000,kulkas-sharp-2pintu.jpg,No frost tanpa bunga es - rak kaca tahan beban - hemat energi,4
-Kulkas 1 Pintu 180 Liter,Polytron,Kulkas,2150000,kulkas-polytron-1pintu.jpg,Desain kaca elegan - freezer luas - cocok untuk keluarga kecil,6
-Mesin Cuci 2 Tabung 8 Kg,Sanken,Mesin Cuci,1950000,mc-sanken-8kg.jpg,Kapasitas 8 kg - pengering cepat - bodi anti karat,7
-Mesin Cuci Front Loading 7 Kg,LG,Mesin Cuci,5299000,mc-lg-7kg.jpg,Inverter Direct Drive - 6 Motion - hemat air dan listrik,0
-Smart TV LED 43 Inci,Samsung,TV,4599000,tv-samsung-43.jpg,Resolusi 4K UHD - YouTube dan Netflix - Wi-Fi bawaan,4
-Android TV 32 Inci,TCL,TV,1899000,tv-tcl-32.jpg,Google TV - Chromecast bawaan - suara Dolby Audio,9
-Kipas Angin Berdiri 16 Inci,Miyako,Kipas,285000,kipas-miyako-16.jpg,3 kecepatan - tinggi bisa diatur - putar otomatis,15
-Kipas Angin Dinding 16 Inci,Cosmos,Kipas,325000,kipas-cosmos-dinding.jpg,Hemat tempat - remote control - timer 2 jam,8
-Rice Cooker 1.8 Liter,Miyako,Rice Cooker,349000,rc-miyako-18.jpg,Masak dan menghangatkan - panci anti lengket - termasuk kukusan,12
+AC Split 1/2 PK Standard KIOS 5 R32 MUDO,Ariston,AC,3160000,ac-ariston-kios-5-r32-mudo.jpg,5.000 BTU/h - 503 W - ruang 5–9 m² - Eco Mode,
+AC Split 1/2 PK Standard MSFT-05CRN8,Midea,AC,3199000,ac-midea-msft-05crn8.jpg,5.000 BTU/h - 385 W - Golden Coating - garansi 10 thn kompresor · 5 thn servis & sparepart,
+AC Split 1/2 PK Standard AQA-KR5FQAL,AQUA,AC,3300000,ac-aqua-aqa-kr5fqal.jpg,5.000 BTU/h - 360 W - Turbo Cool - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 1/2 PK Low Watt TAC-05CSD,TCL,AC,3349000,ac-tcl-tac-05csd.jpg,5.000 BTU/h - Turbo Cooling - garansi 10 thn kompresor · 1 thn sparepart,
+AC Split 1/2 PK Fast Cooling CSC-05NVB4I,Changhong,AC,3478000,ac-changhong-csc-05nvb4i.jpg,5.000 BTU/h - 450 W - Dual Gold Fin - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 1/2 PK Low Watt CSC-05RDX4,Changhong,AC,3838000,ac-changhong-csc-05rdx4.jpg,383 W - Low Watt - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 1/2 PK Low Watt GWC-05N1A,Gree,AC,4059000,ac-gree-gwc-05n1a.jpg,5.000 BTU/h - 385 W - ruang 5–7 m² - Teknologi I-Cool,
+AC Split 1/2 PK Low Watt GWC-05C3ES,Gree,AC,4559000,ac-gree-gwc-05c3es.jpg,5.000 BTU/h - 325 W - ruang 5–7 m² - Hemat Listrik,
+AC Split 1/2 PK Inverter GWC-05F5S,Gree,AC,5479000,ac-gree-gwc-05f5s.jpg,5.000 BTU/h - 350 W - ruang 5–7 m² - Inverter Hemat 30–50%,
+AC Split 1 PK Standard MSFT-09CRN8,Midea,AC,3599000,ac-midea-msft-09crn8.jpg,9.000 BTU/h - 820 W - Golden Coating - garansi 10 thn kompresor · 5 thn servis & sparepart,
+AC Split 1 PK Standard KIOS 9 R32 MUDO,Ariston,AC,3693000,ac-ariston-kios-9-r32-mudo.jpg,9.000 BTU/h - 1.068 W - ruang 9–16 m² - Eco Mode,
+AC Split 1 PK Low Watt TAC-09CSD,TCL,AC,3899000,ac-tcl-tac-09csd.jpg,9.000 BTU/h - 790 W - Turbo Cooling - garansi 10 thn kompresor · 1 thn sparepart,
+AC Split 1 PK Standard AQA-KR9FQAL,AQUA,AC,4020000,ac-aqua-aqa-kr9fqal.jpg,9.000 BTU/h - 760 W - Turbo Cool - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 1 PK Inverter GWC-09F5S,Gree,AC,5879000,ac-gree-gwc-09f5s.jpg,9.000 BTU/h - 655 W - ruang 11–13 m² - Inverter Hemat 30–50%,
+"AC Split 1,5 PK Standard KIOS 12 R32 MUDO",Ariston,AC,5156000,ac-ariston-kios-12-r32-mudo.jpg,12.000 BTU/h - 1.286 W - ruang 14–22 m² - Eco Mode,
+"AC Split 1,5 PK Standard AQA-KCR12FQAL",AQUA,AC,5399000,ac-aqua-aqa-kcr12fqal.jpg,12.000 BTU/h - Turbo Cool - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 2 PK Standard KIOS 18 R32 MUDO,Ariston,AC,6836000,ac-ariston-kios-18-r32-mudo.jpg,18.000 BTU/h - 1.905 W - ruang 20–35 m² - Eco Mode,
+AC Split 2 PK Low Watt TAC-18CSD,TCL,AC,6999000,ac-tcl-tac-18csd.jpg,18.000 BTU/h - Turbo Cooling - garansi 10 thn kompresor · 1 thn sparepart,
+AC Split 2 PK Standard CSC-18NVB4,Changhong,AC,7500000,ac-changhong-csc-18nvb4.jpg,18.000 BTU/h - Dual Gold Fin - garansi 10 thn kompresor · 5 thn sparepart,
+AC Split 2 PK Standard AQA-KR18FQAL3,AQUA,AC,8100000,ac-aqua-aqa-kr18fqal3.jpg,Seri FQAL3 Standard - Turbo Cool,
+AC Split 2 PK Inverter GWC-18F5S,Gree,AC,9709000,ac-gree-gwc-18f5s.jpg,18.000 BTU/h - 1.500 W - ruang 23–26 m² - Inverter Hemat 30–50%,
