@@ -126,6 +126,9 @@
     background: transparent; color: var(--teks-2); cursor: pointer;
   }
   .tab small { font-size: 11px; font-weight: 600; opacity: .7; margin-left: 2px; }
+  /* Bila tab sedikit (maks. 5): semua tab dibagi rata dan nama panjang turun ke baris kedua */
+  .ukuran.rata { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  .ukuran.rata .tab { white-space: normal; line-height: 1.15; text-align: center; padding: 8px 4px; }
   .tab[aria-pressed="true"] { background: var(--hijau-muda); color: var(--hijau-tua); }
 
   /* ---------- Daftar produk ---------- */
@@ -711,7 +714,7 @@
     var hasil = semuaProduk.filter(function (p) {
       if (kategoriAktif && p.kategori !== kategoriAktif) return false;
       if (ukuranAktif && p.ukuran !== ukuranAktif) return false;
-      var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.keterangan).toLowerCase();
+      var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.ukuran + " " + p.keterangan).toLowerCase();
       return kata.every(function (k) { return gabung.indexOf(k) >= 0; });
     });
 
@@ -1051,6 +1054,7 @@
       html += '<button type="button" class="tab" data-ukuran="' + aman(u) + '" aria-pressed="false">' + aman(u) + '<small>' + jumlah[u] + '</small></button>';
     });
     elUkuran.innerHTML = html;
+    elUkuran.classList.toggle("rata", daftar.length + 1 <= 5);
     elUkuran.hidden = false;
   }
 
