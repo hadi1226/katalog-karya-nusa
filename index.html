@@ -295,6 +295,112 @@
   .d-bawah strong { display: block; font-size: 20px; font-weight: 800; white-space: nowrap; }
   .d-bawah .tombol-wa { flex: 1; margin: 0; min-height: 48px; font-size: 15px; }
 
+  /* ---------- Tombol keranjang & chat di kartu / detail ---------- */
+  .aksi { margin-top: auto; display: flex; gap: 6px; }
+  .aksi .tombol-wa { flex: none; width: 40px; padding: 0; margin: 0; }
+  .aksi .tombol-wa span { display: none; }
+  .habis .aksi .tombol-wa { flex: 1; width: auto; padding: 8px 10px; }
+  .habis .aksi .tombol-wa span { display: inline; }
+  .tambah {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 8px 6px; border: 0; border-radius: 999px;
+    background: var(--hijau); color: #fff; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
+  }
+  .tambah:hover, .tambah:focus-visible { background: var(--hijau-tua); }
+  .tambah svg, .aksi .tombol-wa svg { width: 17px; height: 17px; flex: none; }
+  .d-bawah .tambah { min-height: 48px; font-size: 15px; }
+  .d-bawah .tombol-wa.bulat { flex: none; width: 48px; padding: 0; }
+
+  /* Tombol keranjang mengambang */
+  .bawa-keranjang {
+    position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30;
+    width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--gelap); color: #fff;
+    box-shadow: 0 10px 26px rgba(16, 30, 22, .35);
+  }
+  .bawa-keranjang[hidden] { display: none; }
+  .bawa-keranjang svg { width: 26px; height: 26px; }
+  .bawa-keranjang b {
+    position: absolute; top: -2px; right: -2px;
+    min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
+    display: grid; place-items: center;
+    background: #ffcf33; color: #3b2b00; font-size: 13px; font-weight: 800;
+    border: 2px solid var(--latar);
+  }
+  .bawa-keranjang.goyang { animation: goyang .45s; }
+  @keyframes goyang { 30% { transform: scale(1.15); } 60% { transform: scale(.95); } }
+  main { padding-bottom: 96px; }
+
+  /* Notifikasi singkat */
+  .toast {
+    position: fixed; left: 16px; right: 92px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60;
+    max-width: 420px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 16px;
+    background: var(--gelap); color: #fff; font-size: 14px;
+    box-shadow: 0 10px 26px rgba(16, 30, 22, .3);
+    transform: translateY(20px); opacity: 0; pointer-events: none;
+    transition: transform .2s, opacity .2s;
+  }
+  .toast.tampil { transform: none; opacity: 1; pointer-events: auto; }
+  .toast span { flex: 1; min-width: 0; }
+  .toast a { color: #7ef04f; font-weight: 800; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .detail-buka .toast { right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* ---------- Halaman keranjang ---------- */
+  .k-kepala {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; background: #fff; box-shadow: 0 4px 14px rgba(30, 60, 40, .06);
+  }
+  .k-kepala .detail-tutup { box-shadow: none; background: var(--latar); }
+  .k-kepala h2 { flex: 1; margin: 0; font-size: 18px; }
+  .k-kepala h2 small { font-size: 13px; font-weight: 600; color: var(--teks-2); margin-left: 4px; }
+  .k-kosongkan { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--merah); cursor: pointer; padding: 8px; }
+  .k-isi { padding: 14px 16px 8px; }
+  .k-item { display: flex; gap: 12px; padding: 12px; background: #fff; border-radius: 22px; box-shadow: var(--bayang); }
+  .k-item + .k-item { margin-top: 10px; }
+  .k-foto { flex: none; width: 76px; height: 76px; border-radius: 16px; display: grid; place-items: center; background: var(--pastel, #eef4f0); }
+  .k-foto img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+  .k-info { flex: 1; min-width: 0; }
+  .k-merek { font-size: 11px; font-weight: 800; color: var(--hijau); }
+  .k-nama { font-size: 14px; font-weight: 700; line-height: 1.3; margin: 1px 0 4px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .k-harga { font-size: 13px; color: var(--teks-2); }
+  .k-baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .k-jumlah { display: flex; align-items: center; background: var(--latar); border-radius: 999px; }
+  .k-jumlah button {
+    width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+    background: transparent; color: var(--teks); font-size: 20px; font-weight: 700; line-height: 1;
+    display: grid; place-items: center;
+  }
+  .k-jumlah button:hover { background: var(--hijau-muda); }
+  .k-jumlah output { min-width: 24px; text-align: center; font-weight: 800; }
+  .k-sub { font-weight: 800; font-size: 15px; }
+  .k-hapus { border: 0; background: none; color: #9aa8a0; cursor: pointer; padding: 4px; align-self: flex-start; }
+  .k-hapus svg { width: 18px; height: 18px; display: block; }
+  .k-hapus:hover { color: var(--merah); }
+  .k-form { margin-top: 18px; }
+  .k-form label { display: block; font-size: 13px; font-weight: 700; color: #4f7a60; margin: 12px 2px 6px; }
+  .k-form input, .k-form textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--teks);
+    padding: 12px 14px; border: 0; border-radius: 16px; background: #fff; box-shadow: var(--bayang);
+    resize: vertical;
+  }
+  .k-form input:focus, .k-form textarea:focus { outline: 2px solid var(--hijau); }
+  .k-kosong { text-align: center; padding: 60px 20px; color: var(--teks-2); }
+  .k-kosong svg { width: 64px; height: 64px; color: #b7c9bd; }
+  .k-kosong h3 { color: var(--teks); margin: 12px 0 4px; }
+  .k-kosong button {
+    margin-top: 16px; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    padding: 12px 22px; border-radius: 999px; background: var(--hijau); color: #fff;
+  }
+  .d-bawah .tombol-pesan { flex: 1; min-height: 48px; font-size: 15px; background: var(--hijau); }
+  .d-bawah .tombol-pesan:hover { background: var(--hijau-tua); }
+  .d-bawah[hidden] { display: none; }
+
   footer {
     text-align: center; font-size: .8rem; color: var(--teks-2);
     padding: 8px 16px 28px;
@@ -360,6 +466,28 @@
   </div>
 </div>
 
+<div class="detail" id="keranjang" hidden role="dialog" aria-modal="true" aria-labelledby="keranjang-judul">
+  <div class="detail-latar" data-tutup></div>
+  <div class="detail-kotak">
+    <div class="k-kepala">
+      <button type="button" class="detail-tutup" data-tutup aria-label="Tutup keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2 id="keranjang-judul">Keranjang<small id="keranjang-jumlah"></small></h2>
+      <button type="button" class="k-kosongkan" id="kosongkan">Kosongkan</button>
+    </div>
+    <div class="detail-gulir" id="keranjang-isi"></div>
+    <div class="d-bawah" id="keranjang-bawah"></div>
+  </div>
+</div>
+
+<button type="button" class="bawa-keranjang" id="bawa-keranjang" aria-label="Buka keranjang" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+  <b id="bawa-keranjang-jumlah">0</b>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   "use strict";
@@ -383,6 +511,8 @@
   );
 
   var IKON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+
+  var IKON_TAMBAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0M12 11v5M9.5 13.5h5"/></svg>';
 
   var elDaftar = document.getElementById("daftar");
   var elInfo = document.getElementById("info");
@@ -514,7 +644,10 @@
         '<div class="harga">' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
         (p.keterangan ? '<p class="ket">' + aman(p.keterangan) + '</p>' : "") +
         stok +
-        '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + (habis ? 'Tanya stok' : 'Chat penjual') + '</a>' +
+        '<div class="aksi">' +
+          (habis ? "" : '<button type="button" class="tambah" data-tambah="' + aman(p.id) + '">' + IKON_TAMBAH + 'Keranjang</button>') +
+          '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener" aria-label="' + (habis ? "Tanya stok" : "Chat penjual") + ' lewat WhatsApp">' + IKON_WA + '<span>' + (habis ? 'Tanya stok' : 'Chat penjual') + '</span></a>' +
+        '</div>' +
       '</div>' +
     '</article>';
   }
@@ -607,40 +740,215 @@
     cekKepala();
     elDetailBawah.innerHTML =
       '<div><small>Harga</small><strong>' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</strong></div>' +
-      '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + (habis ? 'Tanya stok' : 'Chat penjual') + '</a>';
+      (habis
+        ? '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + 'Tanya stok</a>'
+        : '<a class="tombol-wa bulat" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener" aria-label="Chat penjual lewat WhatsApp">' + IKON_WA + '</a>' +
+          '<button type="button" class="tambah" data-tambah="' + aman(p.id) + '">' + IKON_TAMBAH + 'Keranjang</button>');
   }
 
   var elKepala = document.getElementById("detail-kepala");
   function cekKepala() { elKepala.classList.toggle("solid", elDetailIsi.scrollTop > 60); }
   elDetailIsi.addEventListener("scroll", cekKepala, { passive: true });
 
-  // Alamat halaman berubah jadi #produk=..., jadi tombol Kembali di HP menutup detail
-  // dan link detail produk bisa dibagikan.
+  // ---------- Keranjang ----------
+  // Isi keranjang disimpan di browser pelanggan (localStorage), jadi tetap ada saat katalog dibuka lagi.
+  var KUNCI_KERANJANG = "kn-keranjang";
+  var KUNCI_PEMESAN = "kn-pemesan";
+  var keranjang = bacaSimpanan(KUNCI_KERANJANG, []);   // [{ id, jumlah }]
+  var pemesan = bacaSimpanan(KUNCI_PEMESAN, { nama: "", catatan: "" });
+  var elKeranjang = document.getElementById("keranjang");
+  var elKeranjangIsi = document.getElementById("keranjang-isi");
+  var elKeranjangBawah = document.getElementById("keranjang-bawah");
+  var elBawaKeranjang = document.getElementById("bawa-keranjang");
+  var elToast = document.getElementById("toast");
+
+  function bacaSimpanan(kunci, awal) {
+    try { var v = JSON.parse(localStorage.getItem(kunci)); return v && typeof v === "object" ? v : awal; }
+    catch (e) { return awal; }
+  }
+  function simpan(kunci, nilai) {
+    try { localStorage.setItem(kunci, JSON.stringify(nilai)); } catch (e) { /* mode privat: abaikan */ }
+  }
+  function cariProduk(id) { return semuaProduk.filter(function (x) { return x.id === id; })[0]; }
+  // Hanya produk yang masih ada di katalog dan stoknya tidak habis
+  function isiKeranjang() {
+    return keranjang
+      .map(function (k) { return { p: cariProduk(k.id), jumlah: k.jumlah }; })
+      .filter(function (k) { return k.p && k.p.stok !== 0 && k.jumlah > 0; });
+  }
+  function totalBarang() { return isiKeranjang().reduce(function (t, k) { return t + k.jumlah; }, 0); }
+  function totalHarga() { return isiKeranjang().reduce(function (t, k) { return t + k.p.harga * k.jumlah; }, 0); }
+
+  function ubahJumlah(id, selisih, mutlak) {
+    var k = keranjang.filter(function (x) { return x.id === id; })[0];
+    if (!k) { k = { id: id, jumlah: 0 }; keranjang.push(k); }
+    k.jumlah = Math.max(0, Math.min(99, mutlak ? selisih : k.jumlah + selisih));
+    keranjang = keranjang.filter(function (x) { return x.jumlah > 0; });
+    simpan(KUNCI_KERANJANG, keranjang);
+    perbaruiTombolKeranjang();
+    if (!elKeranjang.hidden) isiHalamanKeranjang();
+  }
+
+  function perbaruiTombolKeranjang() {
+    var n = totalBarang();
+    elBawaKeranjang.hidden = n === 0;
+    document.getElementById("bawa-keranjang-jumlah").textContent = n > 99 ? "99+" : n;
+  }
+
+  var jedaToast;
+  function tampilToast(html) {
+    elToast.innerHTML = html;
+    elToast.classList.add("tampil");
+    clearTimeout(jedaToast);
+    jedaToast = setTimeout(function () { elToast.classList.remove("tampil"); }, 3000);
+  }
+
+  function tambahKeKeranjang(id) {
+    var p = cariProduk(id);
+    if (!p) return;
+    ubahJumlah(id, 1);
+    elBawaKeranjang.classList.remove("goyang");
+    void elBawaKeranjang.offsetWidth;
+    elBawaKeranjang.classList.add("goyang");
+    tampilToast('<span>Ditambahkan ke keranjang</span><a data-lihat-keranjang>Lihat</a>');
+  }
+
+  var IKON_HAPUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+
+  function isiHalamanKeranjang() {
+    var daftar = isiKeranjang();
+    var n = totalBarang();
+    document.getElementById("keranjang-jumlah").textContent = n ? "(" + n + ")" : "";
+    document.getElementById("kosongkan").hidden = !n;
+    if (!daftar.length) {
+      elKeranjangIsi.innerHTML =
+        '<div class="k-kosong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>' +
+        '<h3>Keranjang masih kosong</h3><p>Tekan tombol <b>Keranjang</b> pada produk yang ingin dipesan.</p>' +
+        '<button type="button" data-tutup>Lihat produk</button></div>';
+      elKeranjangBawah.hidden = true;
+      return;
+    }
+    var html = '<div class="k-isi">' + daftar.map(function (k) {
+      var p = k.p;
+      var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
+      return '<div class="k-item">' +
+        '<div class="k-foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '"><img src="' + aman(src) + '" alt=""></div>' +
+        '<div class="k-info">' +
+          (p.merek ? '<div class="k-merek">' + aman(p.merek) + '</div>' : "") +
+          '<div class="k-nama">' + aman(p.nama) + '</div>' +
+          '<div class="k-harga">' + (p.harga ? rupiah(p.harga) : "Harga: tanya penjual") + '</div>' +
+          '<div class="k-baris">' +
+            '<div class="k-jumlah">' +
+              '<button type="button" data-kurang="' + aman(p.id) + '" aria-label="Kurangi">−</button>' +
+              '<output aria-label="Jumlah">' + k.jumlah + '</output>' +
+              '<button type="button" data-tambah-satu="' + aman(p.id) + '" aria-label="Tambah">+</button>' +
+            '</div>' +
+            (p.harga ? '<div class="k-sub">' + rupiah(p.harga * k.jumlah) + '</div>' : "") +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="k-hapus" data-hapus="' + aman(p.id) + '" aria-label="Hapus ' + aman(p.nama) + '">' + IKON_HAPUS + '</button>' +
+      '</div>';
+    }).join("") +
+      '<div class="k-form">' +
+        '<label for="k-nama">Nama (opsional)</label>' +
+        '<input id="k-nama" autocomplete="name" placeholder="Nama Anda" value="' + aman(pemesan.nama) + '">' +
+        '<label for="k-catatan">Alamat / catatan (opsional)</label>' +
+        '<textarea id="k-catatan" rows="3" placeholder="Contoh: alamat pemasangan, jadwal kirim">' + aman(pemesan.catatan) + '</textarea>' +
+      '</div>' +
+      '<p class="d-catatan">Pesanan dikirim lewat WhatsApp. Penjual akan mengonfirmasi stok, ongkos kirim, dan pembayaran.</p>' +
+    '</div>';
+    var gulir = elKeranjangIsi.scrollTop;
+    elKeranjangIsi.innerHTML = html;
+    elKeranjangIsi.scrollTop = gulir;
+    var t = totalHarga();
+    elKeranjangBawah.hidden = false;
+    elKeranjangBawah.innerHTML =
+      '<div><small>Total</small><strong>' + (t ? rupiah(t) : "-") + '</strong></div>' +
+      '<a class="tombol-wa tombol-pesan" id="kirim-pesanan" target="_blank" rel="noopener" href="' + aman(linkPesanan()) + '">' + IKON_WA + 'Pesan via WhatsApp</a>';
+  }
+
+  function linkPesanan() {
+    var daftar = isiKeranjang();
+    var baris = daftar.map(function (k, i) {
+      var p = k.p;
+      return (i + 1) + ". " + p.nama + (p.merek ? " (" + p.merek + ")" : "") + "\n" +
+        "   " + k.jumlah + " x " + (p.harga ? rupiah(p.harga) + " = " + rupiah(p.harga * k.jumlah) : "harga mohon diinfokan");
+    });
+    var t = totalHarga();
+    var pesan = "Halo " + NAMA_TOKO + ", saya mau pesan:\n\n" + baris.join("\n") + "\n\n" +
+      "*Total: " + (t ? rupiah(t) : "-") + "*" +
+      (pemesan.nama.trim() ? "\n\nNama: " + pemesan.nama.trim() : "") +
+      (pemesan.catatan.trim() ? "\n" + (pemesan.nama.trim() ? "" : "\n") + "Catatan: " + pemesan.catatan.trim() : "") +
+      "\n\nMohon info ketersediaan dan ongkos kirimnya. Terima kasih.";
+    return "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+  }
+
+  elKeranjang.addEventListener("click", function (e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.hasAttribute("data-kurang")) ubahJumlah(t.getAttribute("data-kurang"), -1);
+    else if (t.hasAttribute("data-tambah-satu")) ubahJumlah(t.getAttribute("data-tambah-satu"), 1);
+    else if (t.hasAttribute("data-hapus")) ubahJumlah(t.getAttribute("data-hapus"), 0, true);
+  });
+  // Simpan nama & catatan sambil mengetik, lalu perbarui isi pesan WhatsApp
+  elKeranjang.addEventListener("input", function (e) {
+    if (e.target.id === "k-nama") pemesan.nama = e.target.value;
+    else if (e.target.id === "k-catatan") pemesan.catatan = e.target.value;
+    else return;
+    simpan(KUNCI_PEMESAN, pemesan);
+    var a = document.getElementById("kirim-pesanan");
+    if (a) a.href = linkPesanan();
+  });
+  document.getElementById("kosongkan").addEventListener("click", function () {
+    if (!confirm("Kosongkan semua isi keranjang?")) return;
+    keranjang = [];
+    simpan(KUNCI_KERANJANG, keranjang);
+    perbaruiTombolKeranjang();
+    isiHalamanKeranjang();
+  });
+  elBawaKeranjang.addEventListener("click", function () { location.hash = "keranjang"; });
+  elToast.addEventListener("click", function (e) {
+    if (e.target.closest("[data-lihat-keranjang]")) { elToast.classList.remove("tampil"); location.hash = "keranjang"; }
+  });
+  // Tombol "Keranjang" di kartu dan di halaman detail
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tambah]");
+    if (t) { e.stopPropagation(); tambahKeKeranjang(t.getAttribute("data-tambah")); }
+  }, true);
+
+  // ---------- Lapisan (detail produk & keranjang) ----------
+  // Alamat halaman berubah jadi #produk=... atau #keranjang, jadi tombol Kembali di HP
+  // menutupnya, dan link detail produk bisa dibagikan.
   var kartuTerakhir = null;
+  function aturLapisan(el, buka, fokus) {
+    if (buka) {
+      el.hidden = false;
+      if (fokus) el.querySelector(".detail-tutup").focus({ preventScroll: true });
+    } else el.hidden = true;
+  }
   function cekAlamat() {
     var m = location.hash.match(/^#produk=(.+)$/);
-    var p = m && semuaProduk.filter(function (x) { return x.id === decodeURIComponent(m[1]); })[0];
-    if (p) {
-      isiDetail(p);
-      elDetail.hidden = false;
-      document.body.classList.add("detail-buka");
-      elDetail.querySelector(".detail-tutup").focus({ preventScroll: true });
-    } else if (!elDetail.hidden) {
-      elDetail.hidden = true;
-      document.body.classList.remove("detail-buka");
-      if (kartuTerakhir) kartuTerakhir.focus({ preventScroll: true });
-    }
+    var p = m && cariProduk(decodeURIComponent(m[1]));
+    var bukaKeranjang = location.hash === "#keranjang";
+    var detailTadinya = !elDetail.hidden;
+    if (p) isiDetail(p);
+    if (bukaKeranjang) isiHalamanKeranjang();
+    aturLapisan(elDetail, !!p, !!p);
+    aturLapisan(elKeranjang, bukaKeranjang, bukaKeranjang);
+    var adaYangBuka = !!p || bukaKeranjang;
+    document.body.classList.toggle("detail-buka", adaYangBuka);
+    if (!adaYangBuka && detailTadinya && kartuTerakhir) kartuTerakhir.focus({ preventScroll: true });
   }
   function bukaDetail(kartuEl) {
     kartuTerakhir = kartuEl;
     location.hash = "produk=" + encodeURIComponent(kartuEl.getAttribute("data-id"));
   }
-  function tutupDetail() {
+  function tutupLapisan() {
     if (history.state && history.state.dariKatalog) history.back();
     else { history.replaceState(null, "", location.pathname + location.search); cekAlamat(); }
   }
   window.addEventListener("hashchange", function () {
-    if (/^#produk=/.test(location.hash) && !(history.state && history.state.dariKatalog)) {
+    if (location.hash && !(history.state && history.state.dariKatalog)) {
       history.replaceState({ dariKatalog: true }, "");
     }
     cekAlamat();
@@ -655,8 +963,12 @@
     var k = e.target.classList && e.target.classList.contains("produk") ? e.target : null;
     if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bukaDetail(k); }
   });
-  elDetail.addEventListener("click", function (e) { if (e.target.closest("[data-tutup]")) tutupDetail(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !elDetail.hidden) tutupDetail(); });
+  [elDetail, elKeranjang].forEach(function (el) {
+    el.addEventListener("click", function (e) { if (e.target.closest("[data-tutup]")) tutupLapisan(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && (!elDetail.hidden || !elKeranjang.hidden)) tutupLapisan();
+  });
 
   // "1/2 PK" -> 0.5, "1,5 PK" -> 1.5 (untuk mengurutkan tab dari kecil ke besar)
   function nilaiUkuran(u) {
@@ -719,6 +1031,7 @@
     semuaProduk = siapkan(bacaCSV(teksCSV));
     buatChipKategori();
     tampilkan();
+    perbaruiTombolKeranjang();
     cekAlamat();   // buka detail bila link produk dibagikan langsung
   }
 
