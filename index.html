@@ -126,8 +126,9 @@
     background: transparent; color: var(--teks-2); cursor: pointer;
   }
   .tab small { font-size: 11px; font-weight: 600; opacity: .7; margin-left: 2px; }
-  /* Bila tab sedikit (maks. 6): semua tab dibagi rata dan nama panjang turun ke baris kedua */
-  .ukuran.rata { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  /* Bila tab sedikit (maks. 6): tab mengisi lebar baris sesuai panjang namanya, nama panjang boleh turun ke baris kedua */
+  .ukuran.rata { overflow: visible; }
+  .ukuran.rata .tab { flex: 1 1 auto; }
   .ukuran.rata .tab { white-space: normal; line-height: 1.15; text-align: center; padding: 7px 2px; font-size: 13px; }
   .ukuran.rata .tab small { display: block; margin: 2px 0 0; }
   .tab[aria-pressed="true"] { background: var(--hijau-muda); color: var(--hijau-tua); }
