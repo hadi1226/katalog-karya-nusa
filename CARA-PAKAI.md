@@ -19,6 +19,7 @@
    | merek | LG | |
    | kategori | Kulkas | Tulis persis sama dengan produk lain di kategori itu. Kategori baru (misalnya "Dispenser") otomatis muncul sebagai tombol filter. |
    | harga | 4250000 | Angka saja, tanpa titik dan tanpa "Rp". Kosongkan untuk menampilkan "Hubungi kami". |
+   | harga_normal | 4600000 | Untuk promo: isi harga sebelum diskon. Bila lebih besar dari `harga`, katalog menampilkan harga coret, label "-8%", dan "Hemat Rp …". Kosongkan bila tidak promo. |
    | foto | kulkas-lg-300.jpg | Nama file foto di folder `foto/`. |
    | keterangan | No frost - hemat listrik | Sebaiknya tanpa tanda koma. |
    | stok | 3 | Isi **0** untuk menampilkan label "Stok habis". |

@@ -6,6 +6,18 @@
 <title>Katalog Karya Nusa Elektronik — Pontianak</title>
 <meta name="description" content="Katalog elektronik rumah tangga dan AC di Karya Nusa Elektronik, Pontianak. Tanya harga dan stok langsung via WhatsApp.">
 <meta name="theme-color" content="#d9f7e4">
+<!-- Tampilan link saat dibagikan di WhatsApp / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karya Nusa Elektronik">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Karya Nusa Elektronik — Katalog AC &amp; Elektronik Pontianak">
+<meta property="og:description" content="Lihat harga, spesifikasi, dan kelebihan setiap produk. Pesan langsung via WhatsApp.">
+<meta property="og:url" content="https://hadi1226.github.io/katalog-karya-nusa/">
+<meta property="og:image" content="https://hadi1226.github.io/katalog-karya-nusa/gambar/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Karya Nusa Elektronik">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="gambar/ikon-192.png">
 <link rel="apple-touch-icon" href="gambar/apple-touch-icon.png">
@@ -168,6 +180,21 @@
     padding: 4px 10px; border-radius: 999px;
     margin-bottom: 8px;
   }
+  /* Harga promo: harga normal dicoret + persen hemat */
+  .harga-coret { display: block; font-size: 12px; color: #8a9a90; text-decoration: line-through; margin: -4px 2px 8px; }
+  .label-hemat {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--merah); color: #fff;
+    font-size: 12px; font-weight: 800;
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .d-hemat {
+    display: inline-block; margin-top: 10px;
+    background: #ffe4e5; color: #c0262c; font-size: 13px; font-weight: 800;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .d-bawah s, .k-harga s { color: #8a9a90; font-weight: 500; }
+  .d-bawah s { display: block; font-size: 12px; }
   .ket {
     font-size: 12px; color: var(--teks-2); margin: 0 0 8px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -260,6 +287,7 @@
   @media (min-width: 720px) { .d-foto { aspect-ratio: 1 / .6; } }
   .d-foto img { width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
   .d-foto .label-habis { top: auto; bottom: 16px; left: 16px; font-size: 13px; }
+  .d-foto .label-hemat { top: auto; bottom: 16px; right: 16px; font-size: 14px; padding: 5px 12px; }
   .d-badan { padding: 18px 18px 8px; }
   .d-merek { font-size: 13px; font-weight: 800; color: var(--hijau); }
   .d-nama { margin: 2px 0 10px; font-size: 22px; line-height: 1.2; font-weight: 800; }
@@ -462,6 +490,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="d-kepala-nama" id="detail-kepala-nama" aria-hidden="true"></div>
+      <button type="button" class="detail-tutup" id="bagikan" aria-label="Bagikan produk" title="Bagikan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+      </button>
     </div>
     <div class="detail-gulir" id="detail-isi"></div>
     <div class="d-bawah" id="detail-bawah"></div>
@@ -601,6 +632,7 @@
           merek: p.merek || "",
           kategori: p.kategori || "Lainnya",
           harga: angka(p.harga),
+          hargaNormal: angka(p.harga_normal),
           foto: p.foto || "",
           keterangan: p.keterangan || "",
           stok: stokTeks === "" ? null : angka(stokTeks),
@@ -613,10 +645,14 @@
   }
 
   // ---------- Tampilan ----------
+  // Harga promo hanya dipakai bila harga normal lebih besar dari harga jual
+  function adaPromo(p) { return p.harga > 0 && p.hargaNormal > p.harga; }
+  function persenHemat(p) { return Math.round((p.hargaNormal - p.harga) / p.hargaNormal * 100); }
+
   function linkWA(p) {
     var pesan = "Halo " + NAMA_TOKO + ", saya mau tanya produk ini:\n\n" +
       "*" + p.nama + "*" + (p.merek ? " (" + p.merek + ")" : "") + "\n" +
-      "Harga: " + (p.harga ? rupiah(p.harga) : "-") + "\n\n" +
+      "Harga: " + (p.harga ? rupiah(p.harga) : "-") + (adaPromo(p) ? " (harga normal " + rupiah(p.hargaNormal) + ")" : "") + "\n\n" +
       (p.stok === 0 ? "Stoknya sedang habis, kapan kira-kira tersedia lagi?" : "Apakah masih tersedia?");
     return "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
   }
@@ -639,11 +675,13 @@
       '<div class="foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
         '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" loading="lazy" decoding="async" width="300" height="300">' +
         (habis ? '<span class="label-habis">Stok habis</span>' : "") +
+        (adaPromo(p) ? '<span class="label-hemat">-' + persenHemat(p) + '%</span>' : "") +
       '</div>' +
       '<div class="badan">' +
         (p.merek ? '<div class="merek">' + aman(p.merek) + '</div>' : "") +
         '<h2 class="nama">' + aman(p.nama) + '</h2>' +
         '<div class="harga">' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
+        (adaPromo(p) ? '<s class="harga-coret">' + rupiah(p.hargaNormal) + '</s>' : "") +
         (p.keterangan ? '<p class="ket">' + aman(p.keterangan) + '</p>' : "") +
         stok +
         '<div class="aksi">' +
@@ -715,11 +753,13 @@
       '<div class="d-foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
         '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" onerror="this.onerror=null;this.src=\'' + FOTO_PENGGANTI + '\'">' +
         (habis ? '<span class="label-habis">Stok habis</span>' : "") +
+        (adaPromo(p) ? '<span class="label-hemat">-' + persenHemat(p) + '%</span>' : "") +
       '</div>' +
       '<div class="d-badan">' +
         (p.merek ? '<div class="d-merek">' + aman(p.merek) + '</div>' : "") +
         '<h2 class="d-nama" id="detail-nama">' + aman(p.nama) + '</h2>' +
-        (label ? '<div class="d-label">' + label + '</div>' : "");
+        (label ? '<div class="d-label">' + label + '</div>' : "") +
+        (adaPromo(p) ? '<span class="d-hemat">Hemat ' + rupiah(p.hargaNormal - p.harga) + '</span>' : "");
     if (p.spesifikasi.length) {
       html += '<h3 class="d-judul">Spesifikasi</h3><div class="d-kartu"><table class="d-spek">' +
         p.spesifikasi.map(function (s) { return '<tr><th>' + aman(s[0]) + '</th><td>' + nilaiSpek(s[1]) + '</td></tr>'; }).join("") +
@@ -739,14 +779,31 @@
     elDetailIsi.innerHTML = html;
     elDetailIsi.scrollTop = 0;
     document.getElementById("detail-kepala-nama").textContent = p.nama;
+    produkAktif = p;
     cekKepala();
     elDetailBawah.innerHTML =
-      '<div><small>Harga</small><strong>' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</strong></div>' +
+      '<div>' + (adaPromo(p) ? '<s>' + rupiah(p.hargaNormal) + '</s>' : '<small>Harga</small>') + '<strong>' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</strong></div>' +
       (habis
         ? '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + 'Tanya stok</a>'
         : '<a class="tombol-wa bulat" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener" aria-label="Chat penjual lewat WhatsApp">' + IKON_WA + '</a>' +
           '<button type="button" class="tambah" data-tambah="' + aman(p.id) + '" aria-label="Masukkan ke keranjang" title="Masukkan ke keranjang">' + IKON_TAMBAH + '</button>');
   }
+
+  // ---------- Bagikan produk ----------
+  // Di HP muncul menu bagikan bawaan (WhatsApp, Facebook, dll.); di komputer langsung ke WhatsApp.
+  var produkAktif = null;
+  document.getElementById("bagikan").addEventListener("click", function () {
+    var p = produkAktif;
+    if (!p) return;
+    var url = location.origin + location.pathname + "#produk=" + encodeURIComponent(p.id);
+    var teks = p.nama + (p.merek ? " (" + p.merek + ")" : "") +
+      (p.harga ? " - " + rupiah(p.harga) : "") + "\nDi " + NAMA_TOKO + ", Pontianak";
+    if (navigator.share) {
+      navigator.share({ title: p.nama, text: teks, url: url }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(teks + "\n" + url), "_blank", "noopener");
+    }
+  });
 
   var elKepala = document.getElementById("detail-kepala");
   function cekKepala() { elKepala.classList.toggle("solid", elDetailIsi.scrollTop > 60); }
@@ -838,7 +895,7 @@
         '<div class="k-info">' +
           (p.merek ? '<div class="k-merek">' + aman(p.merek) + '</div>' : "") +
           '<div class="k-nama">' + aman(p.nama) + '</div>' +
-          '<div class="k-harga">' + (p.harga ? rupiah(p.harga) : "Harga: tanya penjual") + '</div>' +
+          '<div class="k-harga">' + (p.harga ? rupiah(p.harga) : "Harga: tanya penjual") + (adaPromo(p) ? ' <s>' + rupiah(p.hargaNormal) + '</s>' : "") + '</div>' +
           '<div class="k-baris">' +
             '<div class="k-jumlah">' +
               '<button type="button" data-kurang="' + aman(p.id) + '" aria-label="Kurangi">−</button>' +
