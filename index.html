@@ -461,7 +461,7 @@
       <span class="tombol-cari" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
     </label>
     <div class="kategori" id="kategori" role="group" aria-label="Filter kategori"></div>
-    <div class="ukuran" id="ukuran" role="group" aria-label="Filter ukuran" hidden></div>
+    <div class="ukuran" id="ukuran" role="group" aria-label="Filter jenis" hidden></div>
   </div>
 </div>
 
@@ -638,7 +638,10 @@
           stok: stokTeks === "" ? null : angka(stokTeks),
           spesifikasi: daftarPasangan(p.spesifikasi),
           kelebihan: daftarPasangan(p.kelebihan),
-          ukuran: (daftarPasangan(p.spesifikasi).filter(function (s) { return /^ukuran$/i.test(s[0]); })[0] || ["", ""])[1],
+          // Kolom "jenis" (mis. 1/2 PK, Top Loading) untuk tab di bawah kategori;
+          // bila kosong, pakai "Ukuran" dari spesifikasi
+          ukuran: (p.jenis || "").trim() ||
+            (daftarPasangan(p.spesifikasi).filter(function (s) { return /^ukuran$/i.test(s[0]); })[0] || ["", ""])[1],
           id: (p.nama || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
         };
       });
@@ -747,7 +750,9 @@
   function isiDetail(p) {
     var habis = p.stok === 0;
     var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
-    var label = p.spesifikasi.filter(function (s) { return /^(ukuran|tipe|kapasitas)$/i.test(s[0]); })
+    var label = p.spesifikasi.filter(function (s) {
+        return /^(ukuran|kapasitas|kapasitas cuci)$/i.test(s[0]) || (/^tipe$/i.test(s[0]) && s[1].length <= 14);
+      })
       .map(function (s) { return '<span>' + aman(s[1]) + '</span>'; }).join("");
     var html =
       '<div class="d-foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
@@ -1029,14 +1034,8 @@
     if (e.key === "Escape" && (!elDetail.hidden || !elKeranjang.hidden)) tutupLapisan();
   });
 
-  // "1/2 PK" -> 0.5, "1,5 PK" -> 1.5 (untuk mengurutkan tab dari kecil ke besar)
-  function nilaiUkuran(u) {
-    var m = String(u).replace(",", ".").match(/(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?/);
-    if (!m) return Infinity;
-    return m[2] ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(m[1]);
-  }
-
-  // Tab ukuran hanya muncul bila kategori dipilih dan produknya punya minimal 2 ukuran berbeda
+  // Tab jenis/ukuran hanya muncul bila kategori dipilih dan produknya punya minimal 2 jenis berbeda.
+  // Urutan tab mengikuti urutan baris di produk.csv.
   function buatTabUkuran() {
     ukuranAktif = "";
     var jumlah = {};
@@ -1045,7 +1044,7 @@
         if (p.kategori === kategoriAktif && p.ukuran) jumlah[p.ukuran] = (jumlah[p.ukuran] || 0) + 1;
       });
     }
-    var daftar = Object.keys(jumlah).sort(function (a, b) { return nilaiUkuran(a) - nilaiUkuran(b); });
+    var daftar = Object.keys(jumlah);
     if (daftar.length < 2) { elUkuran.hidden = true; elUkuran.innerHTML = ""; return; }
     var html = '<button type="button" class="tab" data-ukuran="" aria-pressed="true">Semua</button>';
     daftar.forEach(function (u) {

@@ -18,6 +18,7 @@
    | nama | Kulkas 2 Pintu 300 Liter | Wajib. Baris tanpa nama dilewati. |
    | merek | LG | |
    | kategori | Kulkas | Tulis persis sama dengan produk lain di kategori itu. Kategori baru (misalnya "Dispenser") otomatis muncul sebagai tombol filter. |
+   | jenis | Top Loading | Muncul sebagai tab setelah kategori dipilih (mis. 1/2 PK, 1 PK untuk AC; 2 Tabung, Top Loading untuk mesin cuci). Tulis persis sama untuk produk sejenis. Urutan tab mengikuti urutan baris. Boleh dikosongkan. |
    | harga | 4250000 | Angka saja, tanpa titik dan tanpa "Rp". Kosongkan untuk menampilkan "Hubungi kami". |
    | harga_normal | 4600000 | Untuk promo: isi harga sebelum diskon. Bila lebih besar dari `harga`, katalog menampilkan harga coret, label "-8%", dan "Hemat Rp …". Kosongkan bila tidak promo. |
    | foto | kulkas-lg-300.jpg | Nama file foto di folder `foto/`. |
