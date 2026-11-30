@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog Karya Nusa Elektronik — Pontianak</title>
 <meta name="description" content="Katalog elektronik rumah tangga dan AC di Karya Nusa Elektronik, Pontianak. Tanya harga dan stok langsung via WhatsApp.">
-<meta name="theme-color" content="#0b4f8a">
+<meta name="theme-color" content="#d9f7e4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="gambar/ikon-192.png">
 <link rel="apple-touch-icon" href="gambar/apple-touch-icon.png">
@@ -13,17 +13,16 @@
 <meta name="apple-mobile-web-app-title" content="Karya Nusa">
 <style>
   :root {
-    --biru: #0b4f8a;
-    --biru-tua: #083a66;
-    --hijau-wa: #1fa855;
-    --hijau-wa-tua: #178a45;
-    --merah: #d93025;
-    --teks: #1d2733;
-    --teks-2: #5b6776;
-    --garis: #e3e8ee;
-    --latar: #f3f6f9;
+    --hijau: #18a34a;
+    --hijau-tua: #12823a;
+    --hijau-muda: #d9f7e4;
+    --teks: #1c2a22;
+    --teks-2: #5f7468;
+    --latar: #f6fbf8;
     --kartu: #ffffff;
-    --radius: 12px;
+    --merah: #e5484d;
+    --gelap: #1c2a22;
+    --bayang: 0 8px 22px rgba(30, 60, 40, .08);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -31,165 +30,198 @@
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--teks);
-    background: #0b0d0c;
+    background: var(--latar) linear-gradient(180deg, var(--hijau-muda) 0, var(--latar) 340px) no-repeat;
     line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
   }
-  /* Wallpaper: dipasang di lapisan tetap agar tidak ikut bergulir (juga di iPhone) */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1;
-    background: #0b0d0c url("gambar/wallpaper.jpg") center / cover no-repeat;
-  }
+  .isi { max-width: 1100px; margin: 0 auto; }
 
   /* ---------- Kepala halaman ---------- */
-  header.atas {
-    background: var(--biru);
-    color: #fff;
-    padding: 14px 16px 12px;
+  header.atas { padding: 20px 18px 0; }
+  .sapa { display: flex; align-items: center; gap: 12px; }
+  .sapa img {
+    width: 48px; height: 48px; border-radius: 50%; flex: none;
+    border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12);
   }
-  .atas .isi { max-width: 1100px; margin: 0 auto; }
-  .atas h1 { margin: 0; font-size: 1.25rem; letter-spacing: .2px; }
-  .atas p { margin: 2px 0 0; font-size: .85rem; opacity: .85; }
+  .sapa small { display: block; color: #4f7a60; font-size: 13px; }
+  .sapa h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+  .judul { margin: 18px 0 0; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.2px; }
+  .judul em { font-style: normal; color: var(--hijau); }
 
-  /* ---------- Bilah alat (menempel saat digulir) ---------- */
+  /* ---------- Pencarian & kategori (menempel saat digulir) ---------- */
   .alat {
     position: sticky; top: 0; z-index: 10;
-    background: var(--kartu);
-    border-bottom: 1px solid var(--garis);
-    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    padding: 14px 16px 12px;
+    transition: background .2s, box-shadow .2s;
   }
-  .alat .isi { max-width: 1100px; margin: 0 auto; padding: 10px 16px 8px; }
-  .baris-cari { display: flex; gap: 8px; }
-  .kotak-cari { position: relative; flex: 1; min-width: 0; }
-  .kotak-cari svg {
-    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-    width: 18px; height: 18px; color: var(--teks-2); pointer-events: none;
+  /* Latar baru muncul setelah bilah ini menempel di atas layar */
+  .alat.menempel {
+    background: rgba(246, 251, 248, .9);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 6px 16px rgba(30, 60, 40, .06);
   }
-  input[type="search"], select {
-    width: 100%; height: 42px;
+  .kotak-cari {
+    display: flex; align-items: center; gap: 10px;
+    height: 52px; padding: 0 6px 0 18px;
+    background: #fff; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(24, 163, 74, .12);
+  }
+  .kotak-cari:focus-within { outline: 2px solid var(--hijau); }
+  .kotak-cari > svg { width: 18px; height: 18px; color: #93a39a; flex: none; }
+  input[type="search"] {
+    flex: 1; min-width: 0; height: 100%;
+    border: 0; background: transparent; outline: none;
     font: inherit; font-size: 16px; /* 16px mencegah zoom otomatis di iPhone */
     color: var(--teks);
-    border: 1px solid var(--garis); border-radius: 10px;
-    background: var(--latar);
   }
-  input[type="search"] { padding: 0 12px 0 36px; }
-  input[type="search"]:focus, select:focus { outline: 2px solid var(--biru); outline-offset: -1px; background: #fff; }
-  select { width: auto; max-width: 42%; padding: 0 8px; font-size: 14px; }
+  input[type="search"]::placeholder { color: #93a39a; }
+  .tombol-cari {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    background: var(--hijau); color: #fff;
+  }
+  .tombol-cari svg { width: 18px; height: 18px; }
 
   .kategori {
     display: flex; gap: 8px; overflow-x: auto;
-    margin: 10px -16px 0; padding: 0 16px 4px;
+    margin: 14px -16px 0; padding: 0 16px 2px;
     scrollbar-width: none;
   }
   .kategori::-webkit-scrollbar { display: none; }
   .chip {
     flex: none;
-    font: inherit; font-size: 14px;
-    padding: 7px 14px; border-radius: 999px;
-    border: 1px solid var(--garis); background: #fff; color: var(--teks);
+    font: inherit; font-size: 14px; font-weight: 700;
+    padding: 9px 16px; border-radius: 999px; border: 0;
+    background: var(--c-bg, #fff); color: var(--c-fg, var(--teks));
     cursor: pointer;
   }
-  .chip[aria-pressed="true"] { background: var(--biru); border-color: var(--biru); color: #fff; }
+  .chip[aria-pressed="true"] { background: var(--hijau); color: #fff; box-shadow: 0 4px 12px rgba(24,163,74,.3); }
 
   /* ---------- Daftar produk ---------- */
-  main { max-width: 1100px; margin: 0 auto; padding: 12px 12px 32px; }
-  .info-hasil { font-size: .85rem; color: #e6ece8; text-shadow: 0 1px 2px rgba(0,0,0,.6); margin: 2px 4px 10px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 4px 16px 32px; }
+  .baris-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 12px; }
+  .info-hasil { font-size: .85rem; color: var(--teks-2); }
+  select {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--teks);
+    height: 36px; padding: 0 12px; border-radius: 999px;
+    border: 0; background: #fff; box-shadow: var(--bayang);
+  }
+  select:focus { outline: 2px solid var(--hijau); }
   .grid {
-    display: grid; gap: 10px;
+    display: grid; gap: 14px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
   @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .produk {
     background: var(--kartu);
-    border-radius: var(--radius);
-    border: 1px solid var(--garis);
-    overflow: hidden;
+    border-radius: 26px; padding: 8px;
+    box-shadow: var(--bayang);
     display: flex; flex-direction: column;
   }
   .foto {
     position: relative;
-    aspect-ratio: 1 / 1;
-    background: #f7f9fb;
+    aspect-ratio: 1 / .9;
+    border-radius: 20px;
+    background: var(--pastel, #eef4f0);
+    display: grid; place-items: center;
+    overflow: hidden;
   }
-  .foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .foto img { width: 86%; height: 86%; object-fit: contain; display: block; mix-blend-mode: multiply; }
   .habis .foto img { filter: grayscale(1); opacity: .55; }
   .label-habis {
     position: absolute; top: 8px; left: 8px;
     background: var(--merah); color: #fff;
-    font-size: 12px; font-weight: 700;
-    padding: 3px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px;
   }
-  .badan { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
-  .merek { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--biru); }
-  .nama { margin: 2px 0 4px; font-size: 14px; font-weight: 600; line-height: 1.3; }
-  .harga { font-size: 16px; font-weight: 800; color: var(--teks); margin-bottom: 4px; }
-  .ket {
-    font-size: 12px; color: var(--teks-2); margin: 0 0 10px;
+  .badan { padding: 10px 6px 4px; display: flex; flex-direction: column; flex: 1; }
+  .merek { font-size: 11px; font-weight: 800; color: var(--hijau); }
+  .nama {
+    margin: 2px 0 8px; font-size: 14px; font-weight: 700; line-height: 1.3;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .harga {
+    align-self: flex-start;
+    background: #fff4cc; color: #7a5b00;
+    font-size: 14px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ket {
+    font-size: 12px; color: var(--teks-2); margin: 0 0 8px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
   .stok { font-size: 12px; color: var(--teks-2); margin-bottom: 8px; }
-  .stok.kosong { color: var(--merah); font-weight: 600; }
+  .stok.kosong { color: var(--merah); font-weight: 700; }
   .tombol-wa {
     margin-top: auto;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 40px; padding: 8px 6px;
-    background: var(--hijau-wa); color: #fff;
-    border-radius: 9px; text-decoration: none;
+    min-height: 40px; padding: 8px 10px;
+    background: var(--gelap); color: #fff;
+    border-radius: 999px; text-decoration: none;
     font-size: 13px; font-weight: 700; text-align: center; line-height: 1.2;
   }
-  .tombol-wa:hover, .tombol-wa:focus-visible { background: var(--hijau-wa-tua); }
+  .tombol-wa:hover, .tombol-wa:focus-visible { background: var(--hijau); }
   .tombol-wa svg { width: 16px; height: 16px; flex: none; }
-  .habis .tombol-wa { background: #fff; color: var(--hijau-wa-tua); border: 1.5px solid var(--hijau-wa); }
+  .habis .tombol-wa { background: #fff; color: var(--gelap); box-shadow: inset 0 0 0 1.5px var(--gelap); }
 
   .kosong-hasil, .pesan {
     text-align: center; color: var(--teks-2);
-    background: var(--kartu); border: 1px dashed var(--garis); border-radius: var(--radius);
+    background: var(--kartu); border-radius: 26px; box-shadow: var(--bayang);
     padding: 28px 16px;
   }
   .pesan h2 { color: var(--teks); font-size: 1.05rem; margin: 0 0 6px; }
   .pesan p { margin: 6px 0; font-size: .9rem; }
   .pesan label {
     display: inline-block; margin-top: 10px; cursor: pointer;
-    background: var(--biru); color: #fff; padding: 10px 16px; border-radius: 9px; font-weight: 600;
+    background: var(--hijau); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700;
   }
   .pesan input { display: none; }
 
   footer {
-    text-align: center; font-size: .8rem; color: rgba(255,255,255,.8);
+    text-align: center; font-size: .8rem; color: var(--teks-2);
     padding: 8px 16px 28px;
   }
-  footer a { color: #6ee83c; }
+  footer a { color: var(--hijau-tua); font-weight: 700; }
 </style>
 </head>
 <body>
 
 <header class="atas">
   <div class="isi">
-    <h1>Karya Nusa Elektronik</h1>
-    <p>Elektronik rumah tangga &amp; AC · Pontianak</p>
+    <div class="sapa">
+      <img src="gambar/ikon-192.png" alt="" width="48" height="48">
+      <div>
+        <small>Halo, selamat datang 👋</small>
+        <h1>Karya Nusa Elektronik</h1>
+      </div>
+    </div>
+    <p class="judul">Cari elektronik yang <em>pas</em><br>untuk rumahmu</p>
   </div>
 </header>
 
 <div class="alat">
   <div class="isi">
-    <div class="baris-cari">
-      <div class="kotak-cari">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="cari" placeholder="Cari produk atau merek…" aria-label="Cari produk" autocomplete="off">
-      </div>
-      <select id="urut" aria-label="Urutkan">
-        <option value="">Urutan</option>
-        <option value="murah">Termurah</option>
-        <option value="mahal">Termahal</option>
-      </select>
-    </div>
+    <label class="kotak-cari">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="cari" placeholder="Cari produk atau merek…" aria-label="Cari produk" autocomplete="off" enterkeyhint="search">
+      <span class="tombol-cari" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    </label>
     <div class="kategori" id="kategori" role="group" aria-label="Filter kategori"></div>
   </div>
 </div>
 
 <main>
-  <div class="info-hasil" id="info" aria-live="polite">Memuat produk…</div>
+  <div class="baris-info">
+    <div class="info-hasil" id="info" aria-live="polite">Memuat produk…</div>
+    <select id="urut" aria-label="Urutkan">
+      <option value="">Urutan</option>
+      <option value="murah">Termurah</option>
+      <option value="mahal">Termahal</option>
+    </select>
+  </div>
   <div class="grid" id="daftar"></div>
 </main>
 
@@ -310,13 +342,22 @@
     return "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
   }
 
+  // Warna pastel: setiap merek / kategori selalu mendapat warna yang sama
+  var PASTEL = ["#ffe3d3", "#dbeafe", "#fde2e4", "#dcfce7", "#e0f2fe", "#ede9fe", "#fef3c7", "#ccfbf1"];
+  var CHIP = [["#dbeafe", "#1d4ed8"], ["#fde2e4", "#be123c"], ["#fef3c7", "#a16207"], ["#ede9fe", "#6d28d9"], ["#ccfbf1", "#0f766e"], ["#ffe3d3", "#c2410c"]];
+  function nomorWarna(teks, n) {
+    var h = 0;
+    for (var i = 0; i < teks.length; i++) h = (h * 31 + teks.charCodeAt(i)) >>> 0;
+    return h % n;
+  }
+
   function kartu(p) {
     var habis = p.stok === 0;
     var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
     var stok = p.stok === null ? "" :
       habis ? '<div class="stok kosong">Stok habis</div>' : '<div class="stok">Stok: ' + p.stok + '</div>';
     return '<article class="produk' + (habis ? " habis" : "") + '">' +
-      '<div class="foto">' +
+      '<div class="foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
         '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" loading="lazy" decoding="async" width="300" height="300">' +
         (habis ? '<span class="label-habis">Stok habis</span>' : "") +
       '</div>' +
@@ -326,7 +367,7 @@
         '<div class="harga">' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
         (p.keterangan ? '<p class="ket">' + aman(p.keterangan) + '</p>' : "") +
         stok +
-        '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + 'Tanya via WhatsApp</a>' +
+        '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + (habis ? 'Tanya stok' : 'Chat penjual') + '</a>' +
       '</div>' +
     '</article>';
   }
@@ -335,8 +376,9 @@
     var daftar = [];
     semuaProduk.forEach(function (p) { if (daftar.indexOf(p.kategori) < 0) daftar.push(p.kategori); });
     var html = '<button type="button" class="chip" data-kat="" aria-pressed="true">Semua</button>';
-    daftar.forEach(function (k) {
-      html += '<button type="button" class="chip" data-kat="' + aman(k) + '" aria-pressed="false">' + aman(k) + '</button>';
+    daftar.forEach(function (k, i) {
+      var w = CHIP[i % CHIP.length];
+      html += '<button type="button" class="chip" style="--c-bg:' + w[0] + ';--c-fg:' + w[1] + '" data-kat="' + aman(k) + '" aria-pressed="false">' + aman(k) + '</button>';
     });
     elKategori.innerHTML = html;
   }
@@ -380,6 +422,12 @@
     });
     tampilkan();
   });
+
+  // Beri latar pada bilah pencarian hanya saat sudah menempel di atas
+  var elAlat = document.querySelector(".alat");
+  function cekMenempel() { elAlat.classList.toggle("menempel", elAlat.getBoundingClientRect().top <= 0 && window.scrollY > 0); }
+  window.addEventListener("scroll", cekMenempel, { passive: true });
+  cekMenempel();
 
   var jeda;
   elCari.addEventListener("input", function () { clearTimeout(jeda); jeda = setTimeout(tampilkan, 120); });

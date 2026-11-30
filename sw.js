@@ -1,8 +1,8 @@
 // Service worker katalog: membuat katalog bisa diinstal dan tetap terbuka saat sinyal lemah.
 // Halaman dan produk.csv selalu diambil terbaru dari internet dulu (agar harga selalu baru);
 // salinan tersimpan hanya dipakai bila sedang offline. Foto disimpan supaya cepat dibuka.
-var CACHE = "katalog-v1";
-var INTI = ["./", "index.html", "produk.csv", "manifest.webmanifest", "gambar/wallpaper.jpg", "gambar/ikon-192.png"];
+var CACHE = "katalog-v2";
+var INTI = ["./", "index.html", "produk.csv", "manifest.webmanifest", "gambar/ikon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(INTI); }).then(function () { return self.skipWaiting(); }));
