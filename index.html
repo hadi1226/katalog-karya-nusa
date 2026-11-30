@@ -126,9 +126,10 @@
     background: transparent; color: var(--teks-2); cursor: pointer;
   }
   .tab small { font-size: 11px; font-weight: 600; opacity: .7; margin-left: 2px; }
-  /* Bila tab sedikit (maks. 5): semua tab dibagi rata dan nama panjang turun ke baris kedua */
+  /* Bila tab sedikit (maks. 6): semua tab dibagi rata dan nama panjang turun ke baris kedua */
   .ukuran.rata { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
-  .ukuran.rata .tab { white-space: normal; line-height: 1.15; text-align: center; padding: 8px 4px; }
+  .ukuran.rata .tab { white-space: normal; line-height: 1.15; text-align: center; padding: 7px 2px; font-size: 13px; }
+  .ukuran.rata .tab small { display: block; margin: 2px 0 0; }
   .tab[aria-pressed="true"] { background: var(--hijau-muda); color: var(--hijau-tua); }
 
   /* ---------- Daftar produk ---------- */
@@ -1054,8 +1055,8 @@
       html += '<button type="button" class="tab" data-ukuran="' + aman(u) + '" aria-pressed="false">' + aman(u) + '<small>' + jumlah[u] + '</small></button>';
     });
     elUkuran.innerHTML = html;
-    elUkuran.classList.toggle("rata", daftar.length + 1 <= 5);
     elUkuran.hidden = false;
+    aturTabRata();
   }
 
   elKategori.addEventListener("click", function (e) {
@@ -1068,6 +1069,17 @@
     buatTabUkuran();
     tampilkan();
   });
+
+  // Tab dibagi rata hanya bila semua nama muat tanpa terpotong; bila tidak, baris tab bisa digeser
+  function aturTabRata() {
+    if (elUkuran.hidden) return;
+    var tab = elUkuran.querySelectorAll(".tab");
+    elUkuran.classList.toggle("rata", tab.length <= 6);
+    if (!elUkuran.classList.contains("rata")) return;
+    var terpotong = Array.prototype.some.call(tab, function (t) { return t.scrollWidth > t.clientWidth + 1; });
+    if (terpotong || elUkuran.scrollWidth > elUkuran.clientWidth + 1) elUkuran.classList.remove("rata");
+  }
+  window.addEventListener("resize", aturTabRata);
 
   elUkuran.addEventListener("click", function (e) {
     var tombol = e.target.closest(".tab");
