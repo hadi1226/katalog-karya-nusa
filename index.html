@@ -97,6 +97,25 @@
   }
   .chip[aria-pressed="true"] { background: var(--hijau); color: #fff; box-shadow: 0 4px 12px rgba(24,163,74,.3); }
 
+  /* Tab ukuran (mis. 1/2 PK, 1 PK) - muncul setelah kategori dipilih */
+  .ukuran {
+    display: flex; gap: 2px; overflow-x: auto;
+    margin-top: 10px; padding: 4px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(24, 163, 74, .08);
+    scrollbar-width: none;
+  }
+  .ukuran::-webkit-scrollbar { display: none; }
+  .ukuran[hidden] { display: none; }
+  .tab {
+    flex: 1 0 auto;
+    font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap;
+    padding: 9px 8px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--teks-2); cursor: pointer;
+  }
+  .tab small { font-size: 11px; font-weight: 600; opacity: .7; margin-left: 2px; }
+  .tab[aria-pressed="true"] { background: var(--hijau-muda); color: var(--hijau-tua); }
+
   /* ---------- Daftar produk ---------- */
   main { max-width: 1100px; margin: 0 auto; padding: 4px 16px 32px; }
   .baris-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 12px; }
@@ -306,6 +325,7 @@
       <span class="tombol-cari" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
     </label>
     <div class="kategori" id="kategori" role="group" aria-label="Filter kategori"></div>
+    <div class="ukuran" id="ukuran" role="group" aria-label="Filter ukuran" hidden></div>
   </div>
 </div>
 
@@ -372,6 +392,8 @@
 
   var semuaProduk = [];
   var kategoriAktif = "";
+  var ukuranAktif = "";
+  var elUkuran = document.getElementById("ukuran");
 
   var formatRupiah = new Intl.NumberFormat("id-ID", {
     style: "currency", currency: "IDR", minimumFractionDigits: 0, maximumFractionDigits: 0
@@ -452,6 +474,7 @@
           stok: stokTeks === "" ? null : angka(stokTeks),
           spesifikasi: daftarPasangan(p.spesifikasi),
           kelebihan: daftarPasangan(p.kelebihan),
+          ukuran: (daftarPasangan(p.spesifikasi).filter(function (s) { return /^ukuran$/i.test(s[0]); })[0] || ["", ""])[1],
           id: (p.nama || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
         };
       });
@@ -511,6 +534,7 @@
     var kata = elCari.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var hasil = semuaProduk.filter(function (p) {
       if (kategoriAktif && p.kategori !== kategoriAktif) return false;
+      if (ukuranAktif && p.ukuran !== ukuranAktif) return false;
       var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.keterangan).toLowerCase();
       return kata.every(function (k) { return gabung.indexOf(k) >= 0; });
     });
@@ -527,7 +551,7 @@
       elDaftar.innerHTML = '<div class="kosong-hasil" style="grid-column:1/-1">Produk tidak ditemukan. Coba kata lain atau pilih kategori "Semua".</div>';
       return;
     }
-    elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "");
+    elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "") + (ukuranAktif ? " · " + ukuranAktif : "");
     elDaftar.innerHTML = hasil.map(kartu).join("");
   }
 
@@ -634,12 +658,49 @@
   elDetail.addEventListener("click", function (e) { if (e.target.closest("[data-tutup]")) tutupDetail(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !elDetail.hidden) tutupDetail(); });
 
+  // "1/2 PK" -> 0.5, "1,5 PK" -> 1.5 (untuk mengurutkan tab dari kecil ke besar)
+  function nilaiUkuran(u) {
+    var m = String(u).replace(",", ".").match(/(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?/);
+    if (!m) return Infinity;
+    return m[2] ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(m[1]);
+  }
+
+  // Tab ukuran hanya muncul bila kategori dipilih dan produknya punya minimal 2 ukuran berbeda
+  function buatTabUkuran() {
+    ukuranAktif = "";
+    var jumlah = {};
+    if (kategoriAktif) {
+      semuaProduk.forEach(function (p) {
+        if (p.kategori === kategoriAktif && p.ukuran) jumlah[p.ukuran] = (jumlah[p.ukuran] || 0) + 1;
+      });
+    }
+    var daftar = Object.keys(jumlah).sort(function (a, b) { return nilaiUkuran(a) - nilaiUkuran(b); });
+    if (daftar.length < 2) { elUkuran.hidden = true; elUkuran.innerHTML = ""; return; }
+    var html = '<button type="button" class="tab" data-ukuran="" aria-pressed="true">Semua</button>';
+    daftar.forEach(function (u) {
+      html += '<button type="button" class="tab" data-ukuran="' + aman(u) + '" aria-pressed="false">' + aman(u) + '<small>' + jumlah[u] + '</small></button>';
+    });
+    elUkuran.innerHTML = html;
+    elUkuran.hidden = false;
+  }
+
   elKategori.addEventListener("click", function (e) {
     var tombol = e.target.closest(".chip");
     if (!tombol) return;
     kategoriAktif = tombol.getAttribute("data-kat");
     elKategori.querySelectorAll(".chip").forEach(function (c) {
       c.setAttribute("aria-pressed", c === tombol ? "true" : "false");
+    });
+    buatTabUkuran();
+    tampilkan();
+  });
+
+  elUkuran.addEventListener("click", function (e) {
+    var tombol = e.target.closest(".tab");
+    if (!tombol) return;
+    ukuranAktif = tombol.getAttribute("data-ukuran");
+    elUkuran.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-pressed", t === tombol ? "true" : "false");
     });
     tampilkan();
   });
