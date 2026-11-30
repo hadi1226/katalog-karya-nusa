@@ -94,11 +94,17 @@
   }
   .tombol-cari svg { width: 18px; height: 18px; }
 
-  /* Tombol kategori turun ke baris berikutnya bila tidak muat, jadi semuanya terlihat */
+  /* Tombol kategori dalam satu baris yang bisa digeser; tepi kanan memudar sebagai tanda masih ada lanjutannya */
   .kategori {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-top: 14px;
+    display: flex; gap: 8px; overflow-x: auto;
+    margin: 14px -16px 0; padding: 0 16px 2px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
   }
+  .kategori.ujung { -webkit-mask-image: none; mask-image: none; }
+  .kategori::-webkit-scrollbar { display: none; }
   .kategori::-webkit-scrollbar { display: none; }
   .chip {
     flex: none;
@@ -709,6 +715,7 @@
       html += '<button type="button" class="chip" style="--c-bg:' + w[0] + ';--c-fg:' + w[1] + '" data-kat="' + aman(k) + '" aria-pressed="false">' + aman(k) + '</button>';
     });
     elKategori.innerHTML = html;
+    cekUjungKategori();
   }
 
   function tampilkan() {
@@ -1069,7 +1076,15 @@
     });
     buatTabUkuran();
     tampilkan();
+    // Geser kategori yang dipilih ke tengah baris
+    elKategori.scrollTo({ left: tombol.offsetLeft - (elKategori.clientWidth - tombol.offsetWidth) / 2, behavior: "smooth" });
   });
+  // Hilangkan efek memudar bila baris kategori sudah digeser sampai ujung
+  function cekUjungKategori() {
+    elKategori.classList.toggle("ujung", elKategori.scrollLeft + elKategori.clientWidth >= elKategori.scrollWidth - 4);
+  }
+  elKategori.addEventListener("scroll", cekUjungKategori, { passive: true });
+  window.addEventListener("resize", cekUjungKategori);
 
   // Tab dibagi rata hanya bila semua nama muat tanpa terpotong; bila tidak, baris tab bisa digeser
   function aturTabRata() {
