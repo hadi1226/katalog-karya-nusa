@@ -94,16 +94,16 @@
   }
   .tombol-cari svg { width: 18px; height: 18px; }
 
+  /* Tombol kategori turun ke baris berikutnya bila tidak muat, jadi semuanya terlihat */
   .kategori {
-    display: flex; gap: 8px; overflow-x: auto;
-    margin: 14px -16px 0; padding: 0 16px 2px;
-    scrollbar-width: none;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 14px;
   }
   .kategori::-webkit-scrollbar { display: none; }
   .chip {
     flex: none;
     font: inherit; font-size: 14px; font-weight: 700;
-    padding: 9px 16px; border-radius: 999px; border: 0;
+    padding: 8px 14px; border-radius: 999px; border: 0;
     background: var(--c-bg, #fff); color: var(--c-fg, var(--teks));
     cursor: pointer;
   }
