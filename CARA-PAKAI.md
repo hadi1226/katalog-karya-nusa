@@ -22,6 +22,8 @@
    | foto | kulkas-lg-300.jpg | Nama file foto di folder `foto/`. |
    | keterangan | No frost - hemat listrik | Sebaiknya tanpa tanda koma. |
    | stok | 3 | Isi **0** untuk menampilkan label "Stok habis". |
+   | spesifikasi | Ukuran: 1 PK \| Tipe: Inverter \| Daya listrik: 655 W | Tampil sebagai tabel saat produk diklik. Format `Nama: isi`, dipisah tanda **\|**. Boleh dikosongkan. |
+   | kelebihan | Turbo Cool: Sejuk dalam 5 menit \| Wide Voltage: Stabil di 160–242 V | Tampil sebagai daftar kelebihan saat produk diklik. Format `Judul: penjelasan`, dipisah tanda **\|**. Boleh dikosongkan. |
 
 3. Simpan dengan **File → Save**. Kalau Excel bertanya soal format, pilih **Keep Current Format / Yes**.
    Jika memakai **Save As**, pilih jenis **CSV UTF-8 (Comma delimited) (*.csv)**.

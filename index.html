@@ -180,6 +180,102 @@
   }
   .pesan input { display: none; }
 
+  .produk { cursor: pointer; transition: transform .15s; }
+  .produk:active { transform: scale(.98); }
+  .produk:focus-visible { outline: 3px solid var(--hijau); outline-offset: 2px; }
+
+  /* ---------- Detail produk (muncul saat kartu diklik) ---------- */
+  body.detail-buka { overflow: hidden; }
+  .detail { position: fixed; inset: 0; z-index: 50; }
+  .detail[hidden] { display: none; }
+  .detail-latar { position: absolute; inset: 0; background: rgba(16, 30, 22, .5); animation: muncul .2s ease-out; }
+  .detail-kotak {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    background: var(--latar);
+    animation: naik .25s ease-out;
+  }
+  @media (min-width: 720px) {
+    .detail-kotak {
+      inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 540px; max-height: 92vh; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+      animation: muncul .2s ease-out;
+    }
+  }
+  @keyframes naik { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes muncul { from { opacity: 0; } }
+  .detail-gulir { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  /* Bilah atas detail: transparen di atas foto, jadi putih + nama produk setelah digulir */
+  .d-kepala {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; pointer-events: none;
+    transition: background .2s, box-shadow .2s;
+  }
+  .d-kepala > * { pointer-events: auto; }
+  .d-kepala.solid { background: #fff; box-shadow: 0 4px 14px rgba(30, 60, 40, .08); }
+  .d-kepala-nama {
+    flex: 1; min-width: 0; font-weight: 800; font-size: 15px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; transition: opacity .2s;
+  }
+  .d-kepala.solid .d-kepala-nama { opacity: 1; }
+  .d-kepala.solid .detail-tutup { box-shadow: none; background: var(--latar); }
+  .detail-tutup {
+    flex: none;
+    width: 42px; height: 42px; border-radius: 50%; border: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: #fff; color: var(--teks); box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  }
+  .detail-tutup:focus { outline: none; }
+  .detail-tutup:focus-visible { outline: 3px solid var(--hijau); outline-offset: 2px; }
+  .detail-tutup svg { width: 20px; height: 20px; }
+  .d-foto {
+    position: relative;
+    background: var(--pastel, #eef4f0);
+    border-radius: 0 0 32px 32px;
+    aspect-ratio: 1 / .78;
+    display: grid; place-items: center;
+  }
+  @media (min-width: 720px) { .d-foto { aspect-ratio: 1 / .6; } }
+  .d-foto img { width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
+  .d-foto .label-habis { top: auto; bottom: 16px; left: 16px; font-size: 13px; }
+  .d-badan { padding: 18px 18px 8px; }
+  .d-merek { font-size: 13px; font-weight: 800; color: var(--hijau); }
+  .d-nama { margin: 2px 0 10px; font-size: 22px; line-height: 1.2; font-weight: 800; }
+  .d-label { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .d-label span { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #fff; box-shadow: var(--bayang); }
+  .d-label span:first-child { background: var(--hijau); color: #fff; }
+  .d-judul { margin: 22px 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #4f7a60; }
+  .d-kartu { background: #fff; border-radius: 22px; padding: 4px 16px; box-shadow: var(--bayang); }
+  .d-spek { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .d-spek th, .d-spek td { padding: 12px 0; border-bottom: 1px solid #edf2ef; vertical-align: top; }
+  .d-spek tr:last-child th, .d-spek tr:last-child td { border-bottom: 0; }
+  .d-spek th { text-align: left; font-weight: 500; color: var(--teks-2); padding-right: 12px; white-space: nowrap; }
+  .d-spek td { text-align: right; font-weight: 700; }
+  .d-spek .bintang { color: #f5a400; letter-spacing: 1px; }
+  .d-lebih { list-style: none; margin: 0; padding: 6px 0; }
+  .d-lebih li { display: flex; gap: 12px; padding: 10px 0; }
+  .d-lebih li + li { border-top: 1px solid #edf2ef; }
+  .d-lebih i {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--hijau-muda); color: var(--hijau);
+  }
+  .d-lebih i svg { width: 15px; height: 15px; }
+  .d-lebih b { display: block; font-size: 15px; }
+  .d-lebih span { display: block; font-size: 13px; color: var(--teks-2); margin-top: 2px; }
+  .d-ket { margin: 0; padding: 12px 0; font-size: 14px; color: var(--teks-2); }
+  .d-catatan { margin: 16px 2px 4px; font-size: 12px; color: var(--teks-2); text-align: center; }
+  .d-bawah {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #fff; box-shadow: 0 -6px 20px rgba(30, 60, 40, .08);
+  }
+  .d-bawah small { display: block; font-size: 12px; color: var(--teks-2); }
+  .d-bawah strong { display: block; font-size: 20px; font-weight: 800; white-space: nowrap; }
+  .d-bawah .tombol-wa { flex: 1; margin: 0; min-height: 48px; font-size: 15px; }
+
   footer {
     text-align: center; font-size: .8rem; color: var(--teks-2);
     padding: 8px 16px 28px;
@@ -229,6 +325,20 @@
   Harga dan stok dapat berubah sewaktu-waktu. Hubungi kami via
   <a href="https://wa.me/6282348740616" target="_blank" rel="noopener">WhatsApp 0823-4874-0616</a>.
 </footer>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-nama">
+  <div class="detail-latar" data-tutup></div>
+  <div class="detail-kotak">
+    <div class="d-kepala" id="detail-kepala">
+      <button type="button" class="detail-tutup" data-tutup aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="d-kepala-nama" id="detail-kepala-nama" aria-hidden="true"></div>
+    </div>
+    <div class="detail-gulir" id="detail-isi"></div>
+    <div class="d-bawah" id="detail-bawah"></div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -315,6 +425,17 @@
     return isNaN(n) ? 0 : n;
   }
 
+  // "Ukuran: 1 PK | Tipe: Inverter" -> [["Ukuran","1 PK"], ["Tipe","Inverter"]]
+  function daftarPasangan(teks) {
+    return String(teks || "").split("|")
+      .map(function (b) { return b.trim(); })
+      .filter(Boolean)
+      .map(function (b) {
+        var i = b.indexOf(":");
+        return i < 0 ? [b, ""] : [b.slice(0, i).trim(), b.slice(i + 1).trim()];
+      });
+  }
+
   function siapkan(data) {
     return data
       .filter(function (p) { return p.nama; })
@@ -328,7 +449,10 @@
           harga: angka(p.harga),
           foto: p.foto || "",
           keterangan: p.keterangan || "",
-          stok: stokTeks === "" ? null : angka(stokTeks)
+          stok: stokTeks === "" ? null : angka(stokTeks),
+          spesifikasi: daftarPasangan(p.spesifikasi),
+          kelebihan: daftarPasangan(p.kelebihan),
+          id: (p.nama || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
         };
       });
   }
@@ -356,7 +480,7 @@
     var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
     var stok = p.stok === null ? "" :
       habis ? '<div class="stok kosong">Stok habis</div>' : '<div class="stok">Stok: ' + p.stok + '</div>';
-    return '<article class="produk' + (habis ? " habis" : "") + '">' +
+    return '<article class="produk' + (habis ? " habis" : "") + '" data-id="' + aman(p.id) + '" tabindex="0" aria-label="Lihat detail ' + aman(p.nama) + '">' +
       '<div class="foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
         '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" loading="lazy" decoding="async" width="300" height="300">' +
         (habis ? '<span class="label-habis">Stok habis</span>' : "") +
@@ -413,6 +537,103 @@
     if (img.tagName === "IMG" && img.src !== FOTO_PENGGANTI) img.src = FOTO_PENGGANTI;
   }, true);
 
+  // ---------- Detail produk ----------
+  var elDetail = document.getElementById("detail");
+  var elDetailIsi = document.getElementById("detail-isi");
+  var elDetailBawah = document.getElementById("detail-bawah");
+  var IKON_CEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function nilaiSpek(v) {
+    return /^[★☆]+$/.test(v) ? '<span class="bintang" aria-label="' + v.length + ' bintang">' + aman(v) + '</span>' : aman(v);
+  }
+
+  function isiDetail(p) {
+    var habis = p.stok === 0;
+    var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
+    var label = p.spesifikasi.filter(function (s) { return /^(ukuran|tipe|kapasitas)$/i.test(s[0]); })
+      .map(function (s) { return '<span>' + aman(s[1]) + '</span>'; }).join("");
+    var html =
+      '<div class="d-foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
+        '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" onerror="this.onerror=null;this.src=\'' + FOTO_PENGGANTI + '\'">' +
+        (habis ? '<span class="label-habis">Stok habis</span>' : "") +
+      '</div>' +
+      '<div class="d-badan">' +
+        (p.merek ? '<div class="d-merek">' + aman(p.merek) + '</div>' : "") +
+        '<h2 class="d-nama" id="detail-nama">' + aman(p.nama) + '</h2>' +
+        (label ? '<div class="d-label">' + label + '</div>' : "");
+    if (p.spesifikasi.length) {
+      html += '<h3 class="d-judul">Spesifikasi</h3><div class="d-kartu"><table class="d-spek">' +
+        p.spesifikasi.map(function (s) { return '<tr><th>' + aman(s[0]) + '</th><td>' + nilaiSpek(s[1]) + '</td></tr>'; }).join("") +
+        '</table></div>';
+    }
+    if (p.kelebihan.length) {
+      html += '<h3 class="d-judul">Kelebihan</h3><div class="d-kartu"><ul class="d-lebih">' +
+        p.kelebihan.map(function (k) {
+          return '<li><i>' + IKON_CEK + '</i><div><b>' + aman(k[0]) + '</b>' + (k[1] ? '<span>' + aman(k[1]) + '</span>' : "") + '</div></li>';
+        }).join("") + '</ul></div>';
+    }
+    if (!p.spesifikasi.length && !p.kelebihan.length && p.keterangan) {
+      html += '<h3 class="d-judul">Keterangan</h3><div class="d-kartu"><p class="d-ket">' + aman(p.keterangan) + '</p></div>';
+    }
+    if (p.stok !== null) html += '<p class="d-catatan">' + (habis ? "Stok sedang habis" : "Stok tersedia: " + p.stok) + '</p>';
+    html += '<p class="d-catatan">Harga dapat berubah sewaktu-waktu</p></div>';
+    elDetailIsi.innerHTML = html;
+    elDetailIsi.scrollTop = 0;
+    document.getElementById("detail-kepala-nama").textContent = p.nama;
+    cekKepala();
+    elDetailBawah.innerHTML =
+      '<div><small>Harga</small><strong>' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</strong></div>' +
+      '<a class="tombol-wa" href="' + aman(linkWA(p)) + '" target="_blank" rel="noopener">' + IKON_WA + (habis ? 'Tanya stok' : 'Chat penjual') + '</a>';
+  }
+
+  var elKepala = document.getElementById("detail-kepala");
+  function cekKepala() { elKepala.classList.toggle("solid", elDetailIsi.scrollTop > 60); }
+  elDetailIsi.addEventListener("scroll", cekKepala, { passive: true });
+
+  // Alamat halaman berubah jadi #produk=..., jadi tombol Kembali di HP menutup detail
+  // dan link detail produk bisa dibagikan.
+  var kartuTerakhir = null;
+  function cekAlamat() {
+    var m = location.hash.match(/^#produk=(.+)$/);
+    var p = m && semuaProduk.filter(function (x) { return x.id === decodeURIComponent(m[1]); })[0];
+    if (p) {
+      isiDetail(p);
+      elDetail.hidden = false;
+      document.body.classList.add("detail-buka");
+      elDetail.querySelector(".detail-tutup").focus({ preventScroll: true });
+    } else if (!elDetail.hidden) {
+      elDetail.hidden = true;
+      document.body.classList.remove("detail-buka");
+      if (kartuTerakhir) kartuTerakhir.focus({ preventScroll: true });
+    }
+  }
+  function bukaDetail(kartuEl) {
+    kartuTerakhir = kartuEl;
+    location.hash = "produk=" + encodeURIComponent(kartuEl.getAttribute("data-id"));
+  }
+  function tutupDetail() {
+    if (history.state && history.state.dariKatalog) history.back();
+    else { history.replaceState(null, "", location.pathname + location.search); cekAlamat(); }
+  }
+  window.addEventListener("hashchange", function () {
+    if (/^#produk=/.test(location.hash) && !(history.state && history.state.dariKatalog)) {
+      history.replaceState({ dariKatalog: true }, "");
+    }
+    cekAlamat();
+  });
+
+  elDaftar.addEventListener("click", function (e) {
+    if (e.target.closest(".tombol-wa")) return;   // tombol WhatsApp tetap langsung ke WhatsApp
+    var k = e.target.closest(".produk");
+    if (k) bukaDetail(k);
+  });
+  elDaftar.addEventListener("keydown", function (e) {
+    var k = e.target.classList && e.target.classList.contains("produk") ? e.target : null;
+    if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bukaDetail(k); }
+  });
+  elDetail.addEventListener("click", function (e) { if (e.target.closest("[data-tutup]")) tutupDetail(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !elDetail.hidden) tutupDetail(); });
+
   elKategori.addEventListener("click", function (e) {
     var tombol = e.target.closest(".chip");
     if (!tombol) return;
@@ -437,6 +658,7 @@
     semuaProduk = siapkan(bacaCSV(teksCSV));
     buatChipKategori();
     tampilkan();
+    cekAlamat();   // buka detail bila link produk dibagikan langsung
   }
 
   // Saat file dibuka langsung (klik dua kali), browser memblokir pembacaan produk.csv.
