@@ -6,6 +6,11 @@
 <title>Katalog Karya Nusa Elektronik — Pontianak</title>
 <meta name="description" content="Katalog elektronik rumah tangga dan AC di Karya Nusa Elektronik, Pontianak. Tanya harga dan stok langsung via WhatsApp.">
 <meta name="theme-color" content="#0b4f8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="gambar/ikon-192.png">
+<link rel="apple-touch-icon" href="gambar/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Karya Nusa">
 <style>
   :root {
     --biru: #0b4f8a;
@@ -420,6 +425,11 @@
     })
     .catch(gagalMuat);
 })();
+
+// Supaya katalog bisa diinstal seperti aplikasi di HP
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+}
 </script>
 </body>
 </html>
