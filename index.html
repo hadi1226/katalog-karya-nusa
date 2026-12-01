@@ -425,6 +425,9 @@
   .k-foto img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
   .k-info { flex: 1; min-width: 0; }
   .k-merek { font-size: 11px; font-weight: 800; color: var(--hijau); }
+  a.k-foto, a.k-nama { color: inherit; text-decoration: none; }
+  .k-lihat { color: var(--hijau-tua); font-weight: 700; text-decoration: none; }
+  .k-lihat:hover, a.k-nama:hover { text-decoration: underline; }
   .k-nama { font-size: 14px; font-weight: 700; line-height: 1.3; margin: 1px 0 4px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .k-harga { font-size: 13px; color: var(--teks-2); }
@@ -1078,11 +1081,12 @@
       var p = k.p;
       var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
       return '<div class="k-item">' +
-        '<div class="k-foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '"><img src="' + aman(src) + '" alt=""></div>' +
+        '<a class="k-foto" href="#produk=' + encodeURIComponent(p.id) + '" aria-label="Lihat detail ' + aman(p.nama) + '" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '"><img src="' + aman(src) + '" alt=""></a>' +
         '<div class="k-info">' +
           (p.merek ? '<div class="k-merek">' + aman(p.merek) + '</div>' : "") +
-          '<div class="k-nama">' + aman(p.nama) + '</div>' +
-          '<div class="k-harga">' + (p.harga ? rupiah(p.harga) : "Harga: tanya penjual") + (adaPromo(p) ? ' <s>' + rupiah(p.hargaNormal) + '</s>' : "") + '</div>' +
+          '<a class="k-nama" href="#produk=' + encodeURIComponent(p.id) + '">' + aman(p.nama) + '</a>' +
+          '<div class="k-harga">' + (p.harga ? rupiah(p.harga) : "Harga: tanya penjual") + (adaPromo(p) ? ' <s>' + rupiah(p.hargaNormal) + '</s>' : "") +
+            ' · <a class="k-lihat" href="#produk=' + encodeURIComponent(p.id) + '">Lihat detail</a></div>' +
           '<div class="k-baris">' +
             '<div class="k-jumlah">' +
               '<button type="button" data-kurang="' + aman(p.id) + '" aria-label="Kurangi">−</button>' +
