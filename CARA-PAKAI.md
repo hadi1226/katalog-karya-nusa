@@ -74,3 +74,15 @@ Setiap kali `produk.csv` atau foto berubah, unggah ulang file yang berubah itu.
 
 Buka `index.html` dengan Notepad, cari bagian `Pengaturan toko`, lalu ubah `NOMOR_WA`
 (format 62…, tanpa tanda + dan tanpa 0 di depan).
+
+## Mengganti alamat, link Google Maps, atau jam buka
+
+Masih di bagian `Pengaturan toko` pada `index.html`:
+
+- `ALAMAT`: alamat yang tampil di kartu "Kunjungi toko kami".
+- `LINK_MAPS`: link dari Google Maps (buka lokasi toko → **Bagikan** → **Salin link**), tempel di antara tanda kutip.
+  Bila dikosongkan, tombol "Petunjuk arah" mencari alamat di Google Maps.
+- `JAM_BUKA`: jam buka per hari, `0` = Minggu, `1` = Senin, … `6` = Sabtu. Tulis jam dengan titik, misalnya
+  `["08.00", "18.00"]`. Untuk hari libur tulis `null`, misalnya `0: null`.
+
+Status "Buka sekarang" / "Tutup" di bagian atas katalog dihitung otomatis dengan waktu Pontianak (WIB).
