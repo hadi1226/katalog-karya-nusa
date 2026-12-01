@@ -508,6 +508,58 @@
     .baris-toko + .baris-toko { border-top: 0; }
   }
 
+  /* ---------- Bandingkan produk ---------- */
+  .btn-banding {
+    position: absolute; right: 8px; bottom: 8px; z-index: 1;
+    width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.92); color: var(--teks); box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .btn-banding svg { width: 17px; height: 17px; }
+  .btn-banding[aria-pressed="true"] { background: var(--hijau); color: #fff; }
+  .d-banding {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--hijau); background: #fff; color: var(--hijau-tua);
+  }
+  .d-banding svg { width: 16px; height: 16px; }
+  .d-banding[aria-pressed="true"] { background: var(--hijau); color: #fff; }
+  .bar-banding {
+    position: fixed; left: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 30;
+    display: flex; align-items: center; gap: 8px;
+    height: 48px; padding: 0 18px 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 800;
+    background: #fff; color: var(--teks); box-shadow: 0 10px 26px rgba(16, 30, 22, .25);
+  }
+  .bar-banding[hidden] { display: none; }
+  .bar-banding svg { width: 18px; height: 18px; color: var(--hijau); }
+  .bar-banding b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: var(--hijau); color: #fff; font-size: 12px; }
+  .b-isi { padding: 14px 12px 24px; }
+  .b-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+  .b-produk { position: relative; background: #fff; border-radius: 20px; padding: 8px 8px 10px; box-shadow: var(--bayang); display: flex; flex-direction: column; }
+  .b-produk .b-foto { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; background: var(--pastel, #eef4f0); }
+  .b-produk .b-foto img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+  .b-produk .k-merek { margin-top: 8px; }
+  .b-produk a.b-nama { color: inherit; text-decoration: none; font-size: 13px; font-weight: 700; line-height: 1.3; margin: 1px 0 6px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .b-produk .b-harga { font-size: 14px; font-weight: 800; margin-top: auto; }
+  .b-produk .b-harga s { display: block; font-size: 11px; font-weight: 500; color: #8a9a90; }
+  .b-produk .tambah { margin-top: 8px; min-height: 36px; }
+  .b-hapus {
+    position: absolute; top: 4px; right: 4px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.9); color: var(--teks-2); font-size: 18px; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  .b-baris { margin-top: 14px; }
+  .b-label { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #4f7a60; margin: 0 4px 6px; }
+  .b-nilai { background: #fff; border-radius: 12px; padding: 9px 10px; font-size: 13px; font-weight: 600; line-height: 1.35; box-shadow: var(--bayang); overflow-wrap: anywhere; }
+  .b-nilai.kosong { color: #a3b1a8; font-weight: 500; }
+  .b-nilai .bintang { color: #f5a400; }
+  .b-nilai ul { margin: 0; padding-left: 16px; font-weight: 600; }
+  .b-nilai li + li { margin-top: 4px; }
+  .b-ajak { margin: 14px 4px 0; padding: 14px; border-radius: 16px; background: var(--hijau-muda); color: var(--hijau-tua); font-size: 14px; font-weight: 600; text-align: center; }
+  .b-ajak button { display: inline-block; margin-top: 10px; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: var(--hijau); color: #fff; }
+  .muat-lagi { height: 1px; }
+
   footer {
     text-align: center; font-size: .8rem; color: var(--teks-2);
     padding: 8px 16px 28px;
@@ -556,6 +608,7 @@
     </div>
   </div>
   <div class="grid" id="daftar"></div>
+  <div class="muat-lagi" id="muat-lagi" aria-hidden="true"></div>
 </main>
 
 <section class="info-toko" id="info-toko" aria-labelledby="judul-toko">
@@ -608,6 +661,22 @@
     <div class="d-bawah" id="keranjang-bawah"></div>
   </div>
 </div>
+
+<div class="detail" id="bandingkan" hidden role="dialog" aria-modal="true" aria-labelledby="banding-judul">
+  <div class="detail-latar" data-tutup></div>
+  <div class="detail-kotak">
+    <div class="k-kepala">
+      <button type="button" class="detail-tutup" data-tutup aria-label="Tutup perbandingan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2 id="banding-judul">Bandingkan<small id="banding-jumlah"></small></h2>
+      <button type="button" class="k-kosongkan" id="banding-hapus">Hapus semua</button>
+    </div>
+    <div class="detail-gulir" id="banding-isi"></div>
+  </div>
+</div>
+
+<button type="button" class="bar-banding" id="bar-banding" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>Bandingkan <b id="bar-banding-jumlah">0</b></button>
 
 <button type="button" class="bawa-keranjang" id="bawa-keranjang" aria-label="Buka keranjang" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2.5l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.5-1.1L21 7H5.4"/></svg>
@@ -862,6 +931,7 @@
         '<img src="' + aman(src) + '" alt="' + aman(p.nama) + '" loading="lazy" decoding="async" width="300" height="300">' +
         (habis ? '<span class="label-habis">Stok habis</span>' : "") +
         (adaPromo(p) ? '<span class="label-hemat">-' + persenHemat(p) + '%</span>' : "") +
+        tombolBanding(p, "btn-banding", "") +
       '</div>' +
       '<div class="badan">' +
         (p.merek ? '<div class="merek">' + aman(p.merek) + '</div>' : "") +
@@ -913,7 +983,25 @@
       return;
     }
     elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "") + (ukuranAktif ? " · " + ukuranAktif : "") + (merekAktif ? " · " + merekAktif : "");
-    elDaftar.innerHTML = hasil.map(kartu).join("");
+    // Tampilkan bertahap agar ringan di HP: 40 dulu, sisanya saat digulir
+    hasilAktif = hasil;
+    jumlahTampil = Math.min(PER_MUAT, hasil.length);
+    elDaftar.innerHTML = hasil.slice(0, jumlahTampil).map(kartu).join("");
+  }
+
+  var PER_MUAT = 40, hasilAktif = [], jumlahTampil = 0;
+  function muatLagi() {
+    if (jumlahTampil >= hasilAktif.length) return;
+    var sampai = Math.min(jumlahTampil + PER_MUAT, hasilAktif.length);
+    elDaftar.insertAdjacentHTML("beforeend", hasilAktif.slice(jumlahTampil, sampai).map(kartu).join(""));
+    jumlahTampil = sampai;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entri) {
+      if (entri[0].isIntersecting) muatLagi();
+    }, { rootMargin: "1200px 0px" }).observe(document.getElementById("muat-lagi"));
+  } else {
+    PER_MUAT = 100000;   // browser lama: tampilkan semua sekaligus
   }
 
   // Foto yang gagal dimuat -> pakai gambar pengganti
@@ -949,7 +1037,8 @@
         (p.merek ? '<div class="d-merek">' + aman(p.merek) + '</div>' : "") +
         '<h2 class="d-nama" id="detail-nama">' + aman(p.nama) + '</h2>' +
         (label ? '<div class="d-label">' + label + '</div>' : "") +
-        (adaPromo(p) ? '<span class="d-hemat">Hemat ' + rupiah(p.hargaNormal - p.harga) + '</span>' : "");
+        (adaPromo(p) ? '<span class="d-hemat">Hemat ' + rupiah(p.hargaNormal - p.harga) + '</span>' : "") +
+        '<div>' + tombolBanding(p, "d-banding", true) + '</div>';
     if (p.spesifikasi.length) {
       html += '<h3 class="d-judul">Spesifikasi</h3><div class="d-kartu"><table class="d-spek">' +
         p.spesifikasi.map(function (s) { return '<tr><th>' + aman(s[0]) + '</th><td>' + nilaiSpek(s[1]) + '</td></tr>'; }).join("") +
@@ -1176,6 +1265,131 @@
     if (t) { e.stopPropagation(); tambahKeKeranjang(t.getAttribute("data-tambah")); }
   }, true);
 
+  // ---------- Bandingkan produk (maks. 3, satu kategori) ----------
+  var IKON_BANDING = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>';
+  var KUNCI_BANDING = "kn-banding";
+  var banding = bacaSimpanan(KUNCI_BANDING, []);
+  if (!Array.isArray(banding)) banding = [];
+  var elBandingkan = document.getElementById("bandingkan");
+  var elBarBanding = document.getElementById("bar-banding");
+
+  function daftarBanding() { return banding.map(cariProduk).filter(Boolean); }
+  function tombolBanding(p, kelas, denganTeks) {
+    var aktif = banding.indexOf(p.id) >= 0;
+    return '<button type="button" class="' + kelas + '" data-banding="' + aman(p.id) + '" aria-pressed="' + aktif + '" ' +
+      'aria-label="Bandingkan ' + aman(p.nama) + '" title="Bandingkan">' + IKON_BANDING +
+      (denganTeks ? '<span>' + (aktif ? "Dibandingkan" : "Bandingkan") + '</span>' : "") + '</button>';
+  }
+  function perbaruiBanding() {
+    banding = daftarBanding().map(function (p) { return p.id; });
+    simpan(KUNCI_BANDING, banding);
+    document.querySelectorAll("[data-banding]").forEach(function (b) {
+      var aktif = banding.indexOf(b.getAttribute("data-banding")) >= 0;
+      b.setAttribute("aria-pressed", aktif);
+      var t = b.querySelector("span"); if (t) t.textContent = aktif ? "Dibandingkan" : "Bandingkan";
+    });
+    elBarBanding.hidden = banding.length === 0;
+    document.getElementById("bar-banding-jumlah").textContent = banding.length;
+    if (!elBandingkan.hidden) isiBandingkan();
+  }
+  function ubahBanding(id) {
+    var p = cariProduk(id); if (!p) return;
+    var i = banding.indexOf(id);
+    if (i >= 0) { banding.splice(i, 1); perbaruiBanding(); return; }
+    var ada = daftarBanding();
+    if (ada.length && ada[0].kategori !== p.kategori) {
+      banding = [id];
+      tampilToast("<span>Daftar bandingkan diganti ke kategori " + aman(p.kategori) + "</span><a data-lihat-banding>Lihat</a>");
+    } else if (ada.length >= 3) {
+      tampilToast("<span>Maksimal 3 produk. Hapus salah satu dulu.</span><a data-lihat-banding>Lihat</a>");
+      return;
+    } else {
+      banding.push(id);
+      tampilToast(banding.length === 1
+        ? "<span>Pilih 1–2 produk " + aman(p.kategori) + " lagi untuk dibandingkan</span>"
+        : "<span>" + banding.length + " produk siap dibandingkan</span><a data-lihat-banding>Lihat</a>");
+    }
+    perbaruiBanding();
+  }
+
+  function isiBandingkan() {
+    var daftar = daftarBanding(), n = daftar.length;
+    document.getElementById("banding-jumlah").textContent = n ? " (" + n + ")" : "";
+    document.getElementById("banding-hapus").hidden = !n;
+    var el = document.getElementById("banding-isi");
+    if (!n) {
+      el.innerHTML = '<div class="k-kosong">' + IKON_BANDING.replace('aria-hidden="true"', 'aria-hidden="true" style="width:56px;height:56px"') +
+        '<h3>Belum ada produk</h3><p>Ketuk ikon ' + IKON_BANDING.replace('aria-hidden="true"', 'aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px"') +
+        ' pada foto produk untuk membandingkan hingga 3 produk.</p><button type="button" data-tutup>Lihat produk</button></div>';
+      return;
+    }
+    var grid = function (isi) { return '<div class="b-grid" style="--n:' + n + '">' + isi + '</div>'; };
+    var html = '<div class="b-isi">' + grid(daftar.map(function (p) {
+      var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
+      return '<div class="b-produk">' +
+        '<button type="button" class="b-hapus" data-banding="' + aman(p.id) + '" aria-label="Hapus dari perbandingan">×</button>' +
+        '<a class="b-foto" href="#produk=' + encodeURIComponent(p.id) + '" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '"><img src="' + aman(src) + '" alt=""></a>' +
+        (p.merek ? '<div class="k-merek">' + aman(p.merek) + '</div>' : "") +
+        '<a class="b-nama" href="#produk=' + encodeURIComponent(p.id) + '">' + aman(p.nama) + '</a>' +
+        '<div class="b-harga">' + (adaPromo(p) ? '<s>' + rupiah(p.hargaNormal) + '</s>' : "") + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
+        (p.stok === 0 ? "" : '<button type="button" class="tambah" data-tambah="' + aman(p.id) + '" aria-label="Masukkan ke keranjang">' + IKON_TAMBAH + '</button>') +
+      '</div>';
+    }).join(""));
+    if (n === 1) {
+      html += '<div class="b-ajak">Tambahkan 1–2 produk ' + aman(daftar[0].kategori) + ' lagi untuk dibandingkan.<br>' +
+        '<button type="button" data-pilih-banding="' + aman(daftar[0].kategori) + '">Pilih produk ' + aman(daftar[0].kategori) + '</button></div>';
+    }
+    // Semua baris spesifikasi (urutan sesuai kemunculan), lalu kelebihan.
+    // Label yang sama tapi ditulis berbeda disatukan: "Dimensi (L×D×T)" & "Dimensi (L×T×D)" -> "Dimensi",
+    // "Warna pintu" & "Warna / pintu" -> "Warna"; keterangan dalam kurung ikut ditampilkan di nilainya.
+    function labelBaku(k) {
+      var b = k.replace(/\s*\(.*\)\s*$/, "").trim();
+      if (/^warna/i.test(b)) b = "Warna";
+      return b;
+    }
+    function nilaiDengan(sp) {
+      var kurung = sp[0].match(/\(([^)]*)\)\s*$/);
+      return nilaiSpek(sp[1]) + (kurung ? ' <small style="color:var(--teks-2);font-weight:500">(' + aman(kurung[1]) + ')</small>' : "");
+    }
+    var kunci = [];
+    daftar.forEach(function (p) { p.spesifikasi.forEach(function (sp) { var k = labelBaku(sp[0]); if (kunci.indexOf(k) < 0) kunci.push(k); }); });
+    kunci.forEach(function (k) {
+      html += '<div class="b-baris"><div class="b-label">' + aman(k) + '</div>' + grid(daftar.map(function (p) {
+        var sp = p.spesifikasi.filter(function (x) { return labelBaku(x[0]) === k; })[0];
+        return sp && sp[1] ? '<div class="b-nilai">' + nilaiDengan(sp) + '</div>' : '<div class="b-nilai kosong">–</div>';
+      }).join("")) + '</div>';
+    });
+    if (daftar.some(function (p) { return p.kelebihan.length; })) {
+      html += '<div class="b-baris"><div class="b-label">Kelebihan</div>' + grid(daftar.map(function (p) {
+        return p.kelebihan.length
+          ? '<div class="b-nilai"><ul>' + p.kelebihan.map(function (k) { return '<li>' + aman(k[0]) + '</li>'; }).join("") + '</ul></div>'
+          : '<div class="b-nilai kosong">–</div>';
+      }).join("")) + '</div>';
+    }
+    html += '<p class="d-catatan">Ketuk nama atau foto untuk melihat detail produk.</p></div>';
+    var gulir = el.scrollTop;
+    el.innerHTML = html;
+    el.scrollTop = gulir;
+  }
+
+  // Tombol bandingkan (di kartu, detail, dan halaman bandingkan)
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-banding]");
+    if (t) { e.stopPropagation(); e.preventDefault(); ubahBanding(t.getAttribute("data-banding")); return; }
+    if (e.target.closest("[data-lihat-banding]")) { elToast.classList.remove("tampil"); location.hash = "bandingkan"; return; }
+    var pilih = e.target.closest("[data-pilih-banding]");
+    if (pilih) {
+      var kat = pilih.getAttribute("data-pilih-banding");
+      tutupLapisan();
+      var chip = elKategori.querySelector('.chip[data-kat="' + kat.replace(/"/g, '\\"') + '"]');
+      if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
+    }
+  }, true);
+  elBarBanding.addEventListener("click", function () { location.hash = "bandingkan"; });
+  document.getElementById("banding-hapus").addEventListener("click", function () {
+    banding = []; perbaruiBanding();
+  });
+
   // ---------- Lapisan (detail produk & keranjang) ----------
   // Alamat halaman berubah jadi #produk=... atau #keranjang, jadi tombol Kembali di HP
   // menutupnya, dan link detail produk bisa dibagikan.
@@ -1190,12 +1404,15 @@
     var m = location.hash.match(/^#produk=(.+)$/);
     var p = m && cariProduk(decodeURIComponent(m[1]));
     var bukaKeranjang = location.hash === "#keranjang";
+    var bukaBanding = location.hash === "#bandingkan";
     var detailTadinya = !elDetail.hidden;
     if (p) isiDetail(p);
     if (bukaKeranjang) isiHalamanKeranjang();
+    if (bukaBanding) isiBandingkan();
     aturLapisan(elDetail, !!p, !!p);
     aturLapisan(elKeranjang, bukaKeranjang, bukaKeranjang);
-    var adaYangBuka = !!p || bukaKeranjang;
+    aturLapisan(elBandingkan, bukaBanding, bukaBanding);
+    var adaYangBuka = !!p || bukaKeranjang || bukaBanding;
     document.body.classList.toggle("detail-buka", adaYangBuka);
     if (!adaYangBuka && detailTadinya && kartuTerakhir) kartuTerakhir.focus({ preventScroll: true });
   }
@@ -1223,11 +1440,11 @@
     var k = e.target.classList && e.target.classList.contains("produk") ? e.target : null;
     if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bukaDetail(k); }
   });
-  [elDetail, elKeranjang].forEach(function (el) {
+  [elDetail, elKeranjang, elBandingkan].forEach(function (el) {
     el.addEventListener("click", function (e) { if (e.target.closest("[data-tutup]")) tutupLapisan(); });
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && (!elDetail.hidden || !elKeranjang.hidden)) tutupLapisan();
+    if (e.key === "Escape" && (!elDetail.hidden || !elKeranjang.hidden || !elBandingkan.hidden)) tutupLapisan();
   });
 
   // Pilihan merek: isinya mengikuti kategori & tab yang sedang dibuka (dengan jumlah produk)
@@ -1332,6 +1549,7 @@
     buatPilihanMerek();
     tampilkan();
     perbaruiTombolKeranjang();
+    perbaruiBanding();
     cekAlamat();   // buka detail bila link produk dibagikan langsung
   }
 
