@@ -224,6 +224,12 @@
   }
   .d-bawah s, .k-harga s { color: #8a9a90; font-weight: 500; }
   .d-bawah s { display: block; font-size: 12px; }
+  .label-spek { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+  .label-spek span {
+    max-width: 100%; padding: 3px 8px; border-radius: 8px;
+    background: #f0f5f2; color: #3f5247; font-size: 12px; font-weight: 600;
+    line-height: 1.3; overflow-wrap: anywhere;
+  }
   .ket {
     font-size: 12px; color: var(--teks-2); margin: 0 0 8px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -533,11 +539,22 @@
   /* ---------- Bandingkan produk ---------- */
   .btn-banding {
     position: absolute; right: 8px; bottom: 8px; z-index: 1;
-    width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
     display: grid; place-items: center;
     background: rgba(255,255,255,.92); color: var(--teks); box-shadow: 0 2px 8px rgba(0,0,0,.12);
   }
-  .btn-banding svg { width: 17px; height: 17px; }
+  .btn-banding svg { width: 19px; height: 19px; }
+  /* Tombol ke atas: muncul setelah menggulir jauh, di atas tombol keranjang */
+  .ke-atas {
+    position: fixed; right: 22px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 29;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: #fff; color: var(--teks); box-shadow: 0 6px 18px rgba(16, 30, 22, .22);
+    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .ke-atas.tampil { opacity: 1; transform: none; pointer-events: auto; }
+  .ke-atas.naik { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .ke-atas svg { width: 22px; height: 22px; }
   .btn-banding[aria-pressed="true"] { background: var(--hijau); color: #fff; }
   .d-banding {
     display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
@@ -698,6 +715,10 @@
 </div>
 
 <button type="button" class="bar-banding" id="bar-banding" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>Bandingkan <b id="bar-banding-jumlah">0</b></button>
+
+<button type="button" class="ke-atas" id="ke-atas" aria-label="Kembali ke atas" title="Ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <button type="button" class="bawa-keranjang" id="bawa-keranjang" aria-label="Buka keranjang" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2.5l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.5-1.1L21 7H5.4"/></svg>
@@ -894,6 +915,26 @@
       });
   }
 
+  // Dua label pendek untuk kartu: spesifikasi penting yang belum tertulis di nama,
+  // lalu (bila kurang) judul kelebihan. Contoh AC: "5.000 BTU/h", "503 W".
+  var KUNCI_LABEL = ["Kapasitas", "Kapasitas cuci", "Daya listrik", "Daya maks.", "Daya", "Daya memasak", "Daya output",
+    "Output", "Daya hisap", "Resolusi", "Sistem operasi", "Area ruangan", "Jumlah tungku", "Konsumsi gas", "Ukuran baling",
+    "Kecepatan", "Fungsi", "Botol", "Daya pemanas", "Tapak", "Kontrol"];
+  function polos(t) { return String(t).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function buatLabel(nama, spesifikasi, kelebihan) {
+    var n = polos(nama), out = [];
+    function boleh(v, maks) { return v && v.length <= maks && n.indexOf(polos(v)) < 0 && !out.some(function (o) { return polos(o) === polos(v); }); }
+    KUNCI_LABEL.some(function (k) {
+      var sp = spesifikasi.filter(function (x) { return x[0] === k; })[0];
+      if (!sp) return false;
+      var v = sp[1].replace(/\s*\(.*?\)/g, "").split(" · ")[0].trim();
+      if (boleh(v, 16)) out.push(v);
+      return out.length >= 2;
+    });
+    kelebihan.some(function (k) { if (out.length < 2 && boleh(k[0], 20)) out.push(k[0]); return out.length >= 2; });
+    return out;
+  }
+
   function siapkan(data) {
     return data
       .filter(function (p) { return p.nama; })
@@ -911,6 +952,7 @@
           stok: stokTeks === "" ? null : angka(stokTeks),
           spesifikasi: daftarPasangan(p.spesifikasi),
           kelebihan: daftarPasangan(p.kelebihan),
+          label: buatLabel(p.nama, daftarPasangan(p.spesifikasi), daftarPasangan(p.kelebihan)),
           // Kolom "jenis" (mis. 1/2 PK, Top Loading) untuk tab di bawah kategori;
           // bila kosong, pakai "Ukuran" dari spesifikasi
           ukuran: (p.jenis || "").trim() ||
@@ -959,7 +1001,7 @@
         '<h2 class="nama">' + aman(p.nama) + '</h2>' +
         '<div class="harga">' + (p.harga ? rupiah(p.harga) : "Hubungi kami") + '</div>' +
         (adaPromo(p) ? '<s class="harga-coret">' + rupiah(p.hargaNormal) + '</s>' : "") +
-        (p.keterangan ? '<p class="ket">' + aman(p.keterangan) + '</p>' : "") +
+        (p.label.length ? '<div class="label-spek">' + p.label.map(function (l) { return '<span>' + aman(l) + '</span>'; }).join("") + '</div>' : "") +
         stok +
         '<div class="aksi">' +
           (habis ? "" : '<button type="button" class="tambah" data-tambah="' + aman(p.id) + '" aria-label="Masukkan ke keranjang" title="Masukkan ke keranjang">' + IKON_TAMBAH + '</button>') +
@@ -1194,6 +1236,7 @@
   function perbaruiTombolKeranjang() {
     var n = totalBarang();
     elBawaKeranjang.hidden = n === 0;
+    document.getElementById("ke-atas").classList.toggle("naik", n > 0);
     document.getElementById("bawa-keranjang-jumlah").textContent = n > 99 ? "99+" : n;
   }
 
@@ -1602,6 +1645,14 @@
   var elAlat = document.querySelector(".alat");
   function cekMenempel() { elAlat.classList.toggle("menempel", elAlat.getBoundingClientRect().top <= 0 && window.scrollY > 0); }
   window.addEventListener("scroll", cekMenempel, { passive: true });
+
+  var elKeAtas = document.getElementById("ke-atas");
+  function cekKeAtas() { elKeAtas.classList.toggle("tampil", window.scrollY > 1400); }
+  window.addEventListener("scroll", cekKeAtas, { passive: true });
+  elKeAtas.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    elCari.blur();
+  });
   cekMenempel();
 
   var jeda;
