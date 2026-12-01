@@ -149,6 +149,24 @@
     border: 0; background: #fff; box-shadow: var(--bayang);
   }
   select:focus { outline: 2px solid var(--hijau); }
+  .baris-info { flex-wrap: wrap; }
+  .info-hasil { flex: 1 1 auto; min-width: 110px; }
+  .pilihan { display: flex; gap: 8px; margin-left: auto; min-width: 0; }
+  .pilihan select { max-width: 160px; text-overflow: ellipsis; }
+  .pilihan select[hidden] { display: none; }
+  #merek.aktif { background: var(--hijau); color: #fff; }
+
+  /* Keterangan jam balas admin (di atas tombol WhatsApp) */
+  .info-balas {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 16px; font-size: 13px; line-height: 1.35;
+    background: var(--hijau-muda); color: var(--hijau-tua); font-weight: 600;
+  }
+  .info-balas i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--hijau); }
+  .info-balas.tutup { background: #fff4e0; color: #8a5300; }
+  .info-balas.tutup i { background: #f5a400; }
+  .info-balas[hidden] { display: none; }
+  .info-balas:has(+ .d-bawah[hidden]) { display: none; }
   .grid {
     display: grid; gap: 14px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -525,11 +543,14 @@
 <main>
   <div class="baris-info">
     <div class="info-hasil" id="info" aria-live="polite">Memuat produk…</div>
-    <select id="urut" aria-label="Urutkan">
-      <option value="">Urutan</option>
-      <option value="murah">Termurah</option>
-      <option value="mahal">Termahal</option>
-    </select>
+    <div class="pilihan">
+      <select id="merek" aria-label="Pilih merek" hidden></select>
+      <select id="urut" aria-label="Urutkan">
+        <option value="">Urutan</option>
+        <option value="murah">Termurah</option>
+        <option value="mahal">Termahal</option>
+      </select>
+    </div>
   </div>
   <div class="grid" id="daftar"></div>
 </main>
@@ -564,6 +585,7 @@
       </button>
     </div>
     <div class="detail-gulir" id="detail-isi"></div>
+    <div class="info-balas" data-info-balas hidden></div>
     <div class="d-bawah" id="detail-bawah"></div>
   </div>
 </div>
@@ -579,6 +601,7 @@
       <button type="button" class="k-kosongkan" id="kosongkan">Kosongkan</button>
     </div>
     <div class="detail-gulir" id="keranjang-isi"></div>
+    <div class="info-balas" data-info-balas hidden></div>
     <div class="d-bawah" id="keranjang-bawah"></div>
   </div>
 </div>
@@ -625,6 +648,8 @@
 
   var IKON_TAMBAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2.5l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.5-1.1L21 7H5.4"/><path d="M13 9v4M11 11h4"/></svg>';
 
+  var statusToko = function () { return { buka: true }; };
+
   // ---------- Info toko & status buka/tutup (waktu Pontianak, WIB) ----------
   (function infoToko() {
     var NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -653,26 +678,48 @@
         (g.kunci === "Tutup" ? "Tutup" : g.kunci.replace("–", " – ")) + '</td></tr>';
     }).join("");
 
-    function perbaruiStatus() {
+    // Status toko sekarang: { buka, segera, tutupJam, bukaLagi } (bukaLagi mis. "besok 08.00")
+    statusToko = function () {
       var k = sekarangWIB(), j = JAM_BUKA[k.hari];
-      var el = document.getElementById("status-toko"), teks = "", sub = "", kelas = "tutup";
       if (j && k.menit >= menit(j[0]) && k.menit < menit(j[1])) {
-        var sisa = menit(j[1]) - k.menit;
-        kelas = sisa <= 30 ? "segera" : "";
-        teks = sisa <= 30 ? "Segera tutup" : "Buka sekarang";
-        sub = (sisa <= 30 ? "· " : "· tutup ") + j[1];
-      } else if (j && k.menit < menit(j[0])) {
-        teks = "Tutup"; sub = "· buka " + j[0];
+        return { buka: true, segera: menit(j[1]) - k.menit <= 30, tutupJam: j[1], bukaLagi: bukaBerikut(k, true) };
+      }
+      if (j && k.menit < menit(j[0])) return { buka: false, bukaLagi: j[0] };
+      return { buka: false, bukaLagi: bukaBerikut(k, true) };
+    };
+    function bukaBerikut(k) {
+      for (var i = 1; i <= 7; i++) {
+        var h = (k.hari + i) % 7;
+        if (JAM_BUKA[h]) return (i === 1 ? "besok " : NAMA_HARI[h] + " ") + JAM_BUKA[h][0];
+      }
+      return "";
+    }
+
+    function perbaruiStatus() {
+      var st = statusToko();
+      var el = document.getElementById("status-toko"), teks, sub, kelas;
+      if (st.buka) {
+        kelas = st.segera ? "segera" : "";
+        teks = st.segera ? "Segera tutup" : "Buka sekarang";
+        sub = (st.segera ? "· " : "· tutup ") + st.tutupJam;
       } else {
-        for (var i = 1; i <= 7; i++) {
-          var h = (k.hari + i) % 7;
-          if (JAM_BUKA[h]) { teks = "Tutup"; sub = "· buka " + (i === 1 ? "besok " : NAMA_HARI[h] + " ") + JAM_BUKA[h][0]; break; }
-        }
+        kelas = "tutup"; teks = st.bukaLagi ? "Tutup" : ""; sub = "· buka " + st.bukaLagi;
       }
       el.className = "status-toko" + (kelas ? " " + kelas : "");
       document.getElementById("status-teks").textContent = teks;
       document.getElementById("status-sub").textContent = " " + sub;
       el.hidden = !teks;
+
+      // Keterangan jam balas di atas tombol WhatsApp (detail produk & keranjang)
+      var balas = st.buka
+        ? (st.segera ? "Toko tutup " + st.tutupJam + ". Chat setelahnya dibalas " + st.bukaLagi + "."
+                     : "Admin aktif · chat dibalas pada jam buka, sampai " + st.tutupJam + ".")
+        : "Toko sedang tutup. Pesan tetap bisa dikirim, dibalas " + (/^\d/.test(st.bukaLagi) ? "hari ini mulai " : "") + st.bukaLagi + ".";
+      document.querySelectorAll("[data-info-balas]").forEach(function (b) {
+        b.innerHTML = "<i></i><span>" + balas + "</span>";
+        b.className = "info-balas" + (st.buka && !st.segera ? "" : " tutup");
+        b.hidden = false;
+      });
     }
     perbaruiStatus();
     setInterval(perbaruiStatus, 60000);
@@ -682,6 +729,8 @@
   var elInfo = document.getElementById("info");
   var elCari = document.getElementById("cari");
   var elUrut = document.getElementById("urut");
+  var elMerek = document.getElementById("merek");
+  var merekAktif = "";
   var elKategori = document.getElementById("kategori");
 
   var semuaProduk = [];
@@ -843,6 +892,7 @@
     var hasil = semuaProduk.filter(function (p) {
       if (kategoriAktif && p.kategori !== kategoriAktif) return false;
       if (ukuranAktif && p.ukuran !== ukuranAktif) return false;
+      if (merekAktif && p.merek !== merekAktif) return false;
       var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.ukuran + " " + p.keterangan).toLowerCase();
       return kata.every(function (k) { return gabung.indexOf(k) >= 0; });
     });
@@ -859,7 +909,7 @@
       elDaftar.innerHTML = '<div class="kosong-hasil" style="grid-column:1/-1">Produk tidak ditemukan. Coba kata lain atau pilih kategori "Semua".</div>';
       return;
     }
-    elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "") + (ukuranAktif ? " · " + ukuranAktif : "");
+    elInfo.textContent = hasil.length + " produk" + (kategoriAktif ? " · " + kategoriAktif : "") + (ukuranAktif ? " · " + ukuranAktif : "") + (merekAktif ? " · " + merekAktif : "");
     elDaftar.innerHTML = hasil.map(kartu).join("");
   }
 
@@ -1106,6 +1156,16 @@
   elToast.addEventListener("click", function (e) {
     if (e.target.closest("[data-lihat-keranjang]")) { elToast.classList.remove("tampil"); location.hash = "keranjang"; }
   });
+  // Di luar jam buka: beri tahu pelanggan kapan chat dibalas (WhatsApp tetap terbuka)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="https://wa.me/"]');
+    if (!a) return;
+    var st = statusToko();
+    if (!st.buka && st.bukaLagi) {
+      tampilToast("<span>Toko sedang tutup. Pesan Anda dibalas " + (/^\d/.test(st.bukaLagi) ? "hari ini mulai " : "") + st.bukaLagi + ".</span>");
+    }
+  });
+
   // Tombol "Keranjang" di kartu dan di halaman detail
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-tambah]");
@@ -1166,6 +1226,29 @@
     if (e.key === "Escape" && (!elDetail.hidden || !elKeranjang.hidden)) tutupLapisan();
   });
 
+  // Pilihan merek: isinya mengikuti kategori & tab yang sedang dibuka (dengan jumlah produk)
+  function buatPilihanMerek() {
+    var jumlah = {};
+    semuaProduk.forEach(function (p) {
+      if (kategoriAktif && p.kategori !== kategoriAktif) return;
+      if (ukuranAktif && p.ukuran !== ukuranAktif) return;
+      if (p.merek) jumlah[p.merek] = (jumlah[p.merek] || 0) + 1;
+    });
+    var daftar = Object.keys(jumlah).sort(function (a, b) { return a.localeCompare(b, "id"); });
+    if (merekAktif && !jumlah[merekAktif]) merekAktif = "";
+    if (daftar.length < 2) { merekAktif = ""; elMerek.hidden = true; elMerek.innerHTML = ""; return; }
+    elMerek.innerHTML = '<option value="">Semua merek</option>' + daftar.map(function (m) {
+      return '<option value="' + aman(m) + '"' + (m === merekAktif ? " selected" : "") + '>' + aman(m) + ' (' + jumlah[m] + ')</option>';
+    }).join("");
+    elMerek.classList.toggle("aktif", !!merekAktif);
+    elMerek.hidden = false;
+  }
+  elMerek.addEventListener("change", function () {
+    merekAktif = elMerek.value;
+    elMerek.classList.toggle("aktif", !!merekAktif);
+    tampilkan();
+  });
+
   // Tab jenis/ukuran hanya muncul bila kategori dipilih dan produknya punya minimal 2 jenis berbeda.
   // Urutan tab mengikuti urutan baris di produk.csv.
   function buatTabUkuran() {
@@ -1195,6 +1278,7 @@
       c.setAttribute("aria-pressed", c === tombol ? "true" : "false");
     });
     buatTabUkuran();
+    buatPilihanMerek();
     tampilkan();
     // Geser kategori yang dipilih ke tengah baris
     elKategori.scrollTo({ left: tombol.offsetLeft - (elKategori.clientWidth - tombol.offsetWidth) / 2, behavior: "smooth" });
@@ -1224,6 +1308,7 @@
     elUkuran.querySelectorAll(".tab").forEach(function (t) {
       t.setAttribute("aria-pressed", t === tombol ? "true" : "false");
     });
+    buatPilihanMerek();
     tampilkan();
   });
 
@@ -1240,6 +1325,7 @@
   function mulai(teksCSV) {
     semuaProduk = siapkan(bacaCSV(teksCSV));
     buatChipKategori();
+    buatPilihanMerek();
     tampilkan();
     perbaruiTombolKeranjang();
     cekAlamat();   // buka detail bila link produk dibagikan langsung
