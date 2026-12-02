@@ -18,6 +18,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Karya Nusa Elektronik">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Google Analytics: menghitung pengunjung (laporan di analytics.google.com / aplikasi Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Y2S5G8GHY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === 'file:') {
+    gtag('config', 'G-3Y2S5G8GHY', { debug_mode: true, send_page_view: false });   // uji di komputer: tidak dihitung
+    window['ga-disable-G-3Y2S5G8GHY'] = true;
+  } else {
+    gtag('config', 'G-3Y2S5G8GHY');
+  }
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="gambar/ikon-192.png">
 <link rel="apple-touch-icon" href="gambar/apple-touch-icon.png">
@@ -663,7 +676,8 @@
 
 <footer>
   Harga dan stok dapat berubah sewaktu-waktu. Hubungi kami via
-  <a href="https://wa.me/6282348740616" target="_blank" rel="noopener">WhatsApp 0823-4874-0616</a>.
+  <a href="https://wa.me/6282348740616" target="_blank" rel="noopener">WhatsApp 0823-4874-0616</a>.<br>
+  Situs ini memakai Google Analytics untuk menghitung jumlah kunjungan.
 </footer>
 
 <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-nama">
@@ -775,6 +789,7 @@
     document.getElementById("alamat-toko").textContent = ALAMAT;
     var maps = LINK_MAPS || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NAMA_TOKO + " " + ALAMAT);
     document.getElementById("ke-maps").href = maps;
+    document.getElementById("ke-maps").addEventListener("click", function () { catat("petunjuk_arah"); });
     var wa = document.getElementById("ke-wa");
     wa.href = "https://wa.me/" + NOMOR_WA;
     wa.innerHTML = IKON_WA + "Chat WhatsApp";
@@ -1126,7 +1141,17 @@
     return /^[★☆]+$/.test(v) ? '<span class="bintang" aria-label="' + v.length + ' bintang">' + aman(v) + '</span>' : aman(v);
   }
 
+  // ---------- Statistik (Google Analytics) ----------
+  function catat(nama, data) {
+    try { if (typeof gtag === "function") gtag("event", nama, data || {}); } catch (e) { /* abaikan */ }
+  }
+  function itemGA(p, jumlah) {
+    return { item_id: p.id, item_name: p.nama, item_brand: p.merek, item_category: p.kategori,
+             item_category2: p.ukuran || undefined, price: p.harga || undefined, quantity: jumlah || 1 };
+  }
+
   function isiDetail(p) {
+    catat("view_item", { currency: "IDR", value: p.harga || 0, items: [itemGA(p)] });
     var habis = p.stok === 0;
     var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
     var label = p.spesifikasi.filter(function (s) {
@@ -1180,6 +1205,7 @@
   document.getElementById("bagikan").addEventListener("click", function () {
     var p = produkAktif;
     if (!p) return;
+    catat("share", { content_type: "produk", item_id: p.id });
     var url = location.origin + location.pathname + "#produk=" + encodeURIComponent(p.id);
     var teks = p.nama + (p.merek ? " (" + p.merek + ")" : "") +
       (p.harga ? " - " + rupiah(p.harga) : "") + "\nDi " + NAMA_TOKO + ", Pontianak";
@@ -1252,6 +1278,7 @@
     var p = cariProduk(id);
     if (!p) return;
     ubahJumlah(id, 1);
+    catat("add_to_cart", { currency: "IDR", value: p.harga || 0, items: [itemGA(p)] });
     elBawaKeranjang.classList.remove("goyang");
     void elBawaKeranjang.offsetWidth;
     elBawaKeranjang.classList.add("goyang");
@@ -1360,6 +1387,16 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="https://wa.me/"]');
     if (!a) return;
+    // Statistik: klik WhatsApp = calon pembeli. Catat dari mana dan produk apa.
+    var kartuEl = a.closest(".produk"), dariKeranjang = a.id === "kirim-pesanan";
+    var produkWA = kartuEl ? cariProduk(kartuEl.getAttribute("data-id")) : (!elDetail.hidden ? produkAktif : null);
+    var isiK = dariKeranjang ? isiKeranjang() : [];
+    catat("generate_lead", {
+      lead_source: dariKeranjang ? "keranjang" : kartuEl ? "kartu_produk" : produkWA ? "detail_produk" : a.closest("#info-toko") ? "info_toko" : "lainnya",
+      currency: "IDR",
+      value: dariKeranjang ? totalHarga() : produkWA ? (produkWA.harga || 0) : 0,
+      items: dariKeranjang ? isiK.map(function (k) { return itemGA(k.p, k.jumlah); }) : produkWA ? [itemGA(produkWA)] : []
+    });
     var st = statusToko();
     if (!st.buka && st.bukaLagi) {
       tampilToast("<span>Toko sedang tutup. Pesan Anda dibalas " + (/^\d/.test(st.bukaLagi) ? "hari ini mulai " : "") + st.bukaLagi + ".</span>");
@@ -1492,7 +1529,10 @@
       if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
     }
   }, true);
-  elBarBanding.addEventListener("click", function () { location.hash = "bandingkan"; });
+  elBarBanding.addEventListener("click", function () {
+    catat("bandingkan", { jumlah: banding.length, kategori: (daftarBanding()[0] || {}).kategori });
+    location.hash = "bandingkan";
+  });
   document.getElementById("banding-hapus").addEventListener("click", function () {
     banding = []; perbaruiBanding();
   });
@@ -1603,6 +1643,7 @@
     if (!tombol) return;
     kategoriAktif = tombol.getAttribute("data-kat");
     if (!kategoriAktif) { lihatSemua = false; merekAktif = ""; }
+    else catat("select_content", { content_type: "kategori", content_id: kategoriAktif });
     elKategori.querySelectorAll(".chip").forEach(function (c) {
       c.setAttribute("aria-pressed", c === tombol ? "true" : "false");
     });
@@ -1656,7 +1697,14 @@
   cekMenempel();
 
   var jeda;
-  elCari.addEventListener("input", function () { clearTimeout(jeda); jeda = setTimeout(tampilkan, 120); });
+  var jedaCatatCari;
+  elCari.addEventListener("input", function () {
+    clearTimeout(jeda); jeda = setTimeout(tampilkan, 120);
+    // Statistik: catat kata yang dicari setelah pelanggan berhenti mengetik
+    clearTimeout(jedaCatatCari);
+    var kata = elCari.value.trim();
+    if (kata.length >= 2) jedaCatatCari = setTimeout(function () { catat("search", { search_term: kata.toLowerCase() }); }, 1500);
+  });
   elUrut.addEventListener("change", tampilkan);
 
   function mulai(teksCSV) {
