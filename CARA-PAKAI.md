@@ -86,3 +86,16 @@ Masih di bagian `Pengaturan toko` pada `index.html`:
   `["08.00", "18.00"]`. Untuk hari libur tulis `null`, misalnya `0: null`.
 
 Status "Buka sekarang" / "Tutup" di bagian atas katalog dihitung otomatis dengan waktu Pontianak (WIB).
+
+## Halaman untuk Google (daftar harga per produk & kategori)
+
+Folder `p/` (satu halaman per produk), `k/` (satu halaman per kategori), `sitemap.xml`, dan `halaman.css`
+dibuat otomatis dari `produk.csv` supaya katalog bisa ditemukan di pencarian Google, dan supaya link produk
+yang dibagikan di WhatsApp menampilkan foto produknya. **Jangan diedit langsung.**
+
+Setiap kali `produk.csv` berubah (harga, produk baru, dll.), buat ulang halamannya dengan perintah ini
+di dalam folder katalog, lalu unggah semua file yang berubah:
+
+```
+python3 alat/buat-halaman.py
+```

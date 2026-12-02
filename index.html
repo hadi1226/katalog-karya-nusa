@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katalog Karya Nusa Elektronik — Pontianak</title>
-<meta name="description" content="Katalog elektronik rumah tangga dan AC di Karya Nusa Elektronik, Pontianak. Tanya harga dan stok langsung via WhatsApp.">
+<title>Karya Nusa Elektronik Pontianak – Katalog & Harga AC, Kulkas, TV, Mesin Cuci</title>
+<meta name="description" content="Katalog dan harga terbaru AC, kulkas, TV, mesin cuci, freezer, kompor, kipas angin, dan elektronik rumah tangga lainnya di Karya Nusa Elektronik, Jl. Nusa Indah Baru, Pontianak. Pesan via WhatsApp 0823-4874-0616.">
+<link rel="canonical" href="https://hadi1226.github.io/katalog-karya-nusa/">
 <meta name="theme-color" content="#d9f7e4">
+<!-- Data toko untuk Google (alamat, jam buka, telepon) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ElectronicsStore", "name": "Karya Nusa Elektronik", "description": "Toko elektronik rumah tangga dan AC di Pontianak.", "url": "https://hadi1226.github.io/katalog-karya-nusa/", "image": "https://hadi1226.github.io/katalog-karya-nusa/gambar/ikon-512.png", "logo": "https://hadi1226.github.io/katalog-karya-nusa/gambar/ikon-512.png", "telephone": "+6282348740616", "hasMap": "https://maps.app.goo.gl/iFYVdLZjE4ZvdNYr7", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Nusa Indah Baru", "addressLocality": "Pontianak", "addressRegion": "Kalimantan Barat", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "16:00"}]}</script>
 <!-- Tampilan link saat dibagikan di WhatsApp / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karya Nusa Elektronik">
@@ -617,6 +620,8 @@
     padding: 8px 16px 28px;
   }
   footer a { color: var(--hijau-tua); font-weight: 700; }
+  .kat-seo { max-width: 1100px; margin: 0 auto; padding: 4px 16px 0; text-align: center; font-size: .8rem; color: var(--teks-2); }
+  .kat-seo a { color: var(--teks-2); margin: 0 3px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -673,6 +678,10 @@
     </div>
   </div>
 </section>
+
+<!-- KATEGORI-SEO: diisi otomatis oleh alat/buat-halaman.py -->
+<nav class="kat-seo" aria-label="Daftar harga per kategori">Daftar harga: <a href="k/ac/">AC</a> · <a href="k/mesin-cuci/">Mesin Cuci</a> · <a href="k/kulkas/">Kulkas</a> · <a href="k/showcase/">Showcase</a> · <a href="k/freezer/">Freezer</a> · <a href="k/dispenser/">Dispenser</a> · <a href="k/kipas-angin/">Kipas Angin</a> · <a href="k/speaker-aktif/">Speaker Aktif</a> · <a href="k/pompa-air/">Pompa Air</a> · <a href="k/setrika/">Setrika</a> · <a href="k/tv/">TV</a> · <a href="k/kompor/">Kompor</a> · <a href="k/magic-com/">Magic Com</a> · <a href="k/blender/">Blender</a> · <a href="k/oven-microwave/">Oven &amp; Microwave</a></nav>
+<!-- /KATEGORI-SEO -->
 
 <footer>
   Harga dan stok dapat berubah sewaktu-waktu. Hubungi kami via
@@ -1206,7 +1215,8 @@
     var p = produkAktif;
     if (!p) return;
     catat("share", { content_type: "produk", item_id: p.id });
-    var url = location.origin + location.pathname + "#produk=" + encodeURIComponent(p.id);
+    // Halaman produk tersendiri (p/<id>/): pratinjau link di WhatsApp menampilkan foto produk
+    var url = location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + encodeURIComponent(p.id) + "/";
     var teks = p.nama + (p.merek ? " (" + p.merek + ")" : "") +
       (p.harga ? " - " + rupiah(p.harga) : "") + "\nDi " + NAMA_TOKO + ", Pontianak";
     if (navigator.share) {
