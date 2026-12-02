@@ -187,7 +187,7 @@ def main():
 
     toko_ld = {"@type": "ElectronicsStore", "name": TOKO, "telephone": "+" + NOMOR_WA,
                "address": {"@type": "PostalAddress", "streetAddress": "Jl. Nusa Indah Baru", "addressLocality": "Pontianak",
-                           "addressRegion": "Kalimantan Barat", "addressCountry": "ID"},
+                           "addressRegion": "Kalimantan Barat", "postalCode": "78124", "addressCountry": "ID"},
                "url": BASE, "image": BASE + "gambar/ikon-512.png", "hasMap": LINK_MAPS}
     kat_link = lambda naik: '<div class="kat-lain">' + "".join(
         f'<a href="{"../" * naik}k/{slug(k)}/">{E(k)}</a>' for k in kategori) + "</div>"
