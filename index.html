@@ -757,7 +757,11 @@
   // ====== Pengaturan toko (boleh diubah) ======
   var NOMOR_WA   = "6282348740616";
   var NAMA_TOKO  = "Karya Nusa Elektronik";
-  var FILE_DATA  = "produk.csv";
+  var FILE_DATA  = "produk.csv";   // cadangan bila Google Sheets tidak bisa dibaca
+  // Google Sheets "Katalog Karya Nusa" (dibagikan: siapa saja yang memiliki link, Pelihat).
+  // Harga & stok diubah di sana. Kosongkan ID untuk memakai produk.csv saja.
+  var SHEET_ID   = "13_w-863YbiR4ogo85VkQsGL16Ne7N2Z8WtWB281Djbg";
+  var SHEET_TAB  = "Produk";
   var FOLDER_FOTO = "foto/";
   var ALAMAT     = "Jl. Nusa Indah Baru, Pontianak";
   // Link dari Google Maps (Bagikan -> Salin link). Bila kosong, tombol mencari alamat di atas.
@@ -1747,18 +1751,47 @@
     });
   }
 
-  fetch(FILE_DATA, { cache: "no-cache" })
-    .then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.arrayBuffer();
+  function muatCSVLokal() {
+    return fetch(FILE_DATA, { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        // Excel kadang menyimpan CSV bukan UTF-8; coba UTF-8 dulu, kalau rusak pakai Windows-1252
+        try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+        catch (err) { return new TextDecoder("windows-1252").decode(buf); }
+      });
+  }
+
+  // Ambil data terbaru dari Google Sheets (maks. 7 detik). Bila gagal, kosong, atau formatnya
+  // tidak sesuai (mis. kolom "nama" hilang), pakai produk.csv.
+  function muatSheet() {
+    if (!SHEET_ID || !window.fetch) return Promise.reject(new Error("tanpa sheet"));
+    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(SHEET_ID) +
+      "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(SHEET_TAB);
+    var batas = new Promise(function (_, tolak) { setTimeout(function () { tolak(new Error("lama")); }, 7000); });
+    return Promise.race([fetch(url, { credentials: "omit" }), batas])
+      .then(function (r) {
+        if (!r.ok || !/text\/csv/.test(r.headers.get("content-type") || "")) throw new Error("sheet " + r.status);
+        return r.text();
+      })
+      .then(function (teks) {
+        var data = bacaCSV(teks);
+        var sah = data.filter(function (p) { return p.nama && "harga" in p; });
+        if (sah.length < 1) throw new Error("sheet kosong");
+        sumberData = "sheet";
+        return teks;
+      });
+  }
+  var sumberData = "csv";
+
+  muatSheet()
+    .catch(function (e) {
+      if (window.console) console.warn("Google Sheets tidak terbaca, memakai produk.csv:", e && e.message);
+      return muatCSVLokal();
     })
-    .then(function (buf) {
-      // Excel kadang menyimpan CSV bukan UTF-8; coba UTF-8 dulu, kalau rusak pakai Windows-1252
-      var teks;
-      try { teks = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
-      catch (err) { teks = new TextDecoder("windows-1252").decode(buf); }
-      mulai(teks);
-    })
+    .then(mulai)
     .catch(gagalMuat);
 })();
 

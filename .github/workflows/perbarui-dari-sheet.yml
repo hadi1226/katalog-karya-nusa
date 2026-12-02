@@ -1,0 +1,48 @@
+# Mengambil data produk dari Google Sheets "Katalog Karya Nusa" secara berkala.
+# Bila ada perubahan: produk.csv, halaman produk/kategori untuk Google (p/, k/) dan sitemap.xml
+# dibuat ulang, lalu website diterbitkan ulang. Bila tidak ada perubahan, tidak ada yang dilakukan.
+# Bisa juga dijalankan manual: tab Actions -> "Perbarui katalog dari Google Sheets" -> Run workflow.
+name: Perbarui katalog dari Google Sheets
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # setiap 3 jam (menit ke-23)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: perbarui-katalog
+  cancel-in-progress: false
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambil data dari Google Sheets dan buat ulang halaman
+        run: python3 alat/buat-halaman.py --sheet
+
+      - name: Simpan perubahan
+        id: simpan
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Tidak ada perubahan."
+            echo "berubah=tidak" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "katalog-otomatis"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Perbarui harga & produk dari Google Sheets"
+          git push
+          echo "berubah=ya" >> "$GITHUB_OUTPUT"
+
+      - name: Terbitkan ulang website
+        if: steps.simpan.outputs.berubah == 'ya'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages akan terbit dari push di atas."

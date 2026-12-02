@@ -8,7 +8,25 @@
 | `produk.csv` | Daftar produk. Edit di Excel. |
 | `foto/` | Tempat semua foto produk. |
 
-## Menambah atau mengubah produk
+## Mengubah harga, stok, dan produk (lewat Google Sheets) ⭐
+
+Data katalog sekarang diambil dari Google Spreadsheet **"Katalog Karya Nusa"** (tab **Produk**)
+di Google Drive akun toko. Cukup ubah isinya dari aplikasi Google Spreadsheet di HP:
+
+- **Katalog** langsung memakai data terbaru setiap kali dibuka (beberapa detik setelah disimpan).
+- **Halaman untuk Google** (`p/`, `k/`, `sitemap.xml`) dan cadangan `produk.csv` diperbarui otomatis
+  oleh GitHub setiap 3 jam (lihat `.github/workflows/perbarui-dari-sheet.yml`). Bisa juga dijalankan
+  segera: GitHub → tab **Actions** → *Perbarui katalog dari Google Sheets* → **Run workflow**.
+- Spreadsheet harus tetap dibagikan **"Siapa saja yang memiliki link" sebagai Pelihat**.
+  Jangan ubah nama kolom di baris pertama, dan jangan memindahkan tab **Produk**.
+- Bila Google Sheets tidak bisa dibaca, katalog otomatis memakai `produk.csv` (data terakhir).
+- Pengaman: bila jumlah produk di Sheets tiba-tiba turun lebih dari separuh, pembaruan otomatis
+  dibatalkan (agar katalog tidak ikut kosong karena baris terhapus tidak sengaja).
+- **Foto produk baru** tetap perlu diunggah ke folder `foto/` (kirim ke pengelola website).
+
+ID spreadsheet tersimpan di `index.html` (`SHEET_ID`) dan `alat/buat-halaman.py` (`SHEET_ID`).
+
+## Menambah atau mengubah produk tanpa Google Sheets (cara lama)
 
 1. Buka `produk.csv` di Excel.
 2. Tambah satu baris di bawah produk terakhir. Isi kolomnya:

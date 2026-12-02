@@ -8,6 +8,10 @@ Hasil:
 
 Jalankan dari folder katalog setiap kali produk.csv berubah:
   python3 alat/buat-halaman.py
+
+Atau ambil data terbaru dari Google Sheets dulu (dipakai GitHub Actions otomatis):
+  python3 alat/buat-halaman.py --sheet
+  -> produk.csv diganti isi Google Sheets; bila tidak ada perubahan, halaman tidak dibuat ulang.
 """
 import csv, html, json, os, re, shutil, sys
 from datetime import date
@@ -25,6 +29,9 @@ JAM_LD = [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "16:00"},
 ]
+SHEET_ID = "13_w-863YbiR4ogo85VkQsGL16Ne7N2Z8WtWB281Djbg"
+SHEET_TAB = "Produk"
+KOLOM_WAJIB = ["nama", "merek", "kategori", "harga", "foto"]
 HARI_INI = date.today().isoformat()
 E = lambda t: html.escape(str(t), quote=True)
 
@@ -296,5 +303,45 @@ def main():
     print(f"{len(produk)} halaman produk, {len(kategori)} halaman kategori, sitemap {len(url_semua)} URL")
 
 
+def ambil_sheet():
+    """Unduh tab Produk dari Google Sheets dan simpan sebagai produk.csv.
+    Mengembalikan True bila isinya berubah. Berhenti dengan error bila data tampak rusak."""
+    import io, urllib.parse, urllib.request
+    url = (f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet="
+           + urllib.parse.quote(SHEET_TAB))
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "katalog-karya-nusa"}), timeout=60) as r:
+        jenis = r.headers.get("Content-Type", "")
+        teks = r.read().decode("utf-8")
+    if "text/csv" not in jenis:
+        sys.exit(f"Google Sheets tidak mengirim CSV ({jenis}). Apakah aksesnya masih 'Siapa saja yang memiliki link'?")
+    baris = list(csv.DictReader(io.StringIO(teks)))
+    kolom = [k.strip().lower() for k in (baris[0].keys() if baris else [])]
+    kurang = [k for k in KOLOM_WAJIB if k not in kolom]
+    if kurang:
+        sys.exit(f"Kolom wajib hilang di Google Sheets: {', '.join(kurang)}. Tidak ada yang diubah.")
+    baris = [{k.strip().lower(): (v or "").strip() for k, v in b.items() if k} for b in baris]
+    baris = [b for b in baris if b.get("nama")]
+    lama_path = os.path.join(ROOT, "produk.csv")
+    lama = list(csv.DictReader(open(lama_path, encoding="utf-8-sig"))) if os.path.exists(lama_path) else []
+    # Pengaman: jangan ikut kosong bila baris di Sheets terhapus tidak sengaja
+    if lama and len(baris) < len(lama) * 0.5:
+        sys.exit(f"Jumlah produk di Google Sheets turun drastis ({len(lama)} -> {len(baris)}). "
+                 "Dibatalkan demi keamanan; perbarui manual bila memang disengaja.")
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=kolom, lineterminator="\r\n", extrasaction="ignore")
+    w.writeheader(); w.writerows(baris)
+    baru = "\ufeff" + buf.getvalue()
+    sekarang = open(lama_path, encoding="utf-8", newline="").read() if os.path.exists(lama_path) else ""
+    if baru == sekarang:
+        print(f"Google Sheets: {len(baris)} produk, tidak ada perubahan.")
+        return False
+    open(lama_path, "w", encoding="utf-8", newline="").write(baru)
+    print(f"Google Sheets: {len(baris)} produk, produk.csv diperbarui (sebelumnya {len(lama)}).")
+    return True
+
+
 if __name__ == "__main__":
+    if "--sheet" in sys.argv[1:]:
+        if not ambil_sheet() and "--paksa" not in sys.argv[1:]:
+            sys.exit(0)
     sys.exit(main())
