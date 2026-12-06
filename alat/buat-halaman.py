@@ -170,6 +170,22 @@ if(/^(localhost|127\\.)/.test(location.hostname)){{window['ga-disable-{GA}']=tru
 
 def main():
     rows = list(csv.DictReader(open(os.path.join(ROOT, "produk.csv"), encoding="utf-8-sig")))
+    # produk-tambahan.csv: produk yang belum ada di Google Sheets (sama seperti di katalog)
+    tamb_path = os.path.join(ROOT, "produk-tambahan.csv")
+    if os.path.exists(tamb_path):
+        ada = {(r.get("nama") or "").strip().lower() for r in rows}
+        for t in csv.DictReader(open(tamb_path, encoding="utf-8-sig")):
+            nama = (t.get("nama") or "").strip().lower()
+            if not nama or nama in ada:
+                continue
+            ada.add(nama)
+            # tempatkan di antara produk sejenis (kategori + jenis) sesuai urutan harga
+            harga_t = angka(t.get("harga"))
+            sejenis = [i for i, r in enumerate(rows) if r.get("kategori") == t.get("kategori") and (r.get("jenis") or "") == (t.get("jenis") or "")]
+            sekat = [i for i, r in enumerate(rows) if r.get("kategori") == t.get("kategori")]
+            lebih = [i for i in sejenis if harga_t and angka(rows[i].get("harga")) > harga_t]
+            posisi = lebih[0] if lebih else (sejenis[-1] + 1 if sejenis else (sekat[-1] + 1 if sekat else len(rows)))
+            rows.insert(posisi, t)
     produk = []
     for r in rows:
         if not r.get("nama"):

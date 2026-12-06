@@ -1721,8 +1721,37 @@
   });
   elUrut.addEventListener("change", tampilkan);
 
-  function mulai(teksCSV) {
-    semuaProduk = siapkan(bacaCSV(teksCSV));
+  // Gabungkan produk-tambahan.csv (diisi pengelola website) ke data utama.
+  // Produk yang namanya sudah ada di data utama (Google Sheets) dilewati, jadi tidak dobel.
+  // Produk tambahan diletakkan setelah produk terakhir di kategori yang sama.
+  function gabungTambahan(utama, tambahan) {
+    var ada = {};
+    utama.forEach(function (p) { ada[(p.nama || "").trim().toLowerCase()] = 1; });
+    tambahan.forEach(function (t) {
+      var nama = (t.nama || "").trim().toLowerCase();
+      if (!nama || ada[nama]) return;
+      ada[nama] = 1;
+      // Tempatkan di antara produk sejenis (kategori + jenis) sesuai urutan harga
+      var hargaT = angka(t.harga), posisi = -1, terakhirKat = -1, terakhirJenis = -1;
+      utama.forEach(function (p, i) {
+        if (p.kategori !== t.kategori) return;
+        terakhirKat = i;
+        if ((p.jenis || "") !== (t.jenis || "")) return;
+        terakhirJenis = i;
+        if (posisi < 0 && hargaT && angka(p.harga) > hargaT) posisi = i;
+      });
+      if (posisi < 0) posisi = terakhirJenis >= 0 ? terakhirJenis + 1 : terakhirKat >= 0 ? terakhirKat + 1 : utama.length;
+      utama.splice(posisi, 0, t);
+    });
+    return utama;
+  }
+
+  function mulai(teksCSV, teksTambahan) {
+    var data = bacaCSV(teksCSV);
+    if (teksTambahan) {
+      try { data = gabungTambahan(data, bacaCSV(teksTambahan)); } catch (e) { /* abaikan file tambahan yang rusak */ }
+    }
+    semuaProduk = siapkan(data);
     buatChipKategori();
     buatPilihanMerek();
     tampilkan();
@@ -1791,7 +1820,12 @@
       if (window.console) console.warn("Google Sheets tidak terbaca, memakai produk.csv:", e && e.message);
       return muatCSVLokal();
     })
-    .then(mulai)
+    .then(function (teks) {
+      return fetch("produk-tambahan.csv", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .catch(function () { return ""; })
+        .then(function (tambahan) { mulai(teks, tambahan); });
+    })
     .catch(gagalMuat);
 })();
 

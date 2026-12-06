@@ -26,6 +26,13 @@ di Google Drive akun toko. Cukup ubah isinya dari aplikasi Google Spreadsheet di
 
 ID spreadsheet tersimpan di `index.html` (`SHEET_ID`) dan `alat/buat-halaman.py` (`SHEET_ID`).
 
+### Produk tambahan dari pengelola website (`produk-tambahan.csv`)
+
+Produk yang ditambahkan pengelola website (tanpa mengubah Google Sheets) disimpan di `produk-tambahan.csv`
+dengan kolom yang sama. Katalog dan halaman Google menggabungkannya otomatis: diletakkan di antara produk
+sejenis sesuai harga. **Bila produk dengan nama yang sama juga ada di Google Sheets, data Sheets yang dipakai**
+(tidak dobel) — jadi produk tambahan boleh dipindahkan ke Sheets kapan saja agar harganya bisa diubah dari HP.
+
 ## Menambah atau mengubah produk tanpa Google Sheets (cara lama)
 
 1. Buka `produk.csv` di Excel.
