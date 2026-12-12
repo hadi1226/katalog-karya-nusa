@@ -73,8 +73,77 @@
   }
   .sapa small { display: block; color: #4f7a60; font-size: 13px; }
   .sapa h1 { margin: 0; font-size: 18px; line-height: 1.2; }
-  .judul { margin: 14px 0 0; font-size: 21px; max-width: 300px; font-weight: 800; line-height: 1.15; letter-spacing: -.2px; }
-  .judul em { font-style: normal; color: var(--hijau); }
+  /* ---------- Bagian depan (hero) ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    margin-top: 16px; padding: 26px 22px 24px; border-radius: 28px;
+    background: #0e3b22; color: #fff;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+    box-shadow: 0 18px 40px rgba(14, 59, 34, .22);
+  }
+  /* Lingkaran dekoratif */
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero::before { width: 420px; height: 420px; right: -140px; top: -160px; background: #14532d; }
+  .hero::after { width: 220px; height: 220px; right: 120px; bottom: -150px; background: #166534; opacity: .6; }
+  .hero-teks { position: relative; z-index: 1; flex: 1 1 340px; min-width: 0; }
+  .hero-label {
+    display: inline-block; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.12); font-size: 12.5px; font-weight: 700; letter-spacing: .2px;
+  }
+  .judul { margin: 14px 0 0; font-size: 30px; max-width: 520px; font-weight: 800; line-height: 1.1; letter-spacing: -.5px; }
+  .judul em { font-style: normal; color: #86efac; }
+  .hero-sub { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #cfe8d8; max-width: 480px; }
+  .hero-aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .hero-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 800; text-decoration: none;
+    transition: transform .15s, background .15s;
+  }
+  .hero-btn:active { transform: scale(.97); }
+  .hero-btn svg { width: 18px; height: 18px; flex: none; }
+  .hero-btn.utama { background: #fff; color: #0e3b22; }
+  .hero-btn.utama:hover { background: #ecfdf3; }
+  .hero-btn.wa { background: #22c55e; color: #05230f; }
+  .hero-btn.wa:hover { background: #4ade80; }
+  /* Foto produk melayang (disembunyikan di HP kecil agar katalog cepat terlihat) */
+  .hero-foto { display: none; position: relative; z-index: 1; flex: 0 0 360px; height: 310px; }
+  .hf {
+    position: absolute; display: grid; place-items: center;
+    background: #fff; border-radius: 24px; box-shadow: 0 14px 30px rgba(0,0,0,.25);
+  }
+  .hf img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
+  .hf-1 { width: 150px; height: 190px; left: 0; top: 10px; transform: rotate(-5deg); }
+  .hf-2 { width: 210px; height: 130px; right: 0; top: 0; transform: rotate(4deg); }
+  .hf-3 { width: 150px; height: 150px; left: 150px; bottom: 0; transform: rotate(-2deg); }
+  @media (min-width: 760px) {
+    .hero { padding: 40px 40px; }
+    .hero-foto { display: block; }
+    .judul { font-size: 42px; }
+    .hero-sub { font-size: 16.5px; }
+  }
+  /* Tiga keunggulan di bawah hero */
+  .hero-poin {
+    list-style: none; margin: 14px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  }
+  .hero-poin li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px; border-radius: 18px; background: #fff; box-shadow: var(--bayang);
+  }
+  .hero-poin svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 12px; background: var(--hijau-muda); color: var(--hijau-tua); }
+  .hero-poin b { display: block; font-size: 14px; line-height: 1.2; }
+  .hero-poin small { display: block; font-size: 12px; color: var(--teks-2); margin-top: 2px; }
+  @media (max-width: 559px) {
+    .hero { padding: 22px 18px 20px; }
+    .judul { font-size: 27px; }
+    .hero-sub { font-size: 14px; }
+    .hero-btn { flex: 1 1 auto; padding: 0 14px; font-size: 14px; }
+    .hero-poin { gap: 8px; }
+    .hero-poin li { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; }
+    .hero-poin small { display: none; }
+    .hero-poin b { font-size: 12.5px; }
+  }
 
   /* ---------- Pencarian & kategori (menempel saat digulir) ---------- */
   .alat {
@@ -635,11 +704,31 @@
         <a class="status-toko" id="status-toko" href="#info-toko" hidden><i></i><b id="status-teks"></b><span id="status-sub"></span></a>
       </div>
     </div>
-    <p class="judul">Cari elektronik yang <em>pas</em> untuk rumahmu</p>
+    <div class="hero">
+      <div class="hero-teks">
+        <span class="hero-label">Toko elektronik &amp; AC di Pontianak</span>
+        <p class="judul">Rumah lebih <em>adem</em>, urusan rumah lebih <em>ringan</em>.</p>
+        <p class="hero-sub">Cek harga AC, kulkas, mesin cuci, TV, dan lainnya langsung dari HP. Pesan lewat WhatsApp, atau datang ke toko kami di Jl. Nusa Indah Baru.</p>
+        <div class="hero-aksi">
+          <a class="hero-btn utama" href="#cari-produk">Lihat produk</a>
+          <a class="hero-btn wa" href="https://wa.me/6282348740616?text=Halo%20Karya%20Nusa%20Elektronik%2C%20saya%20mau%20tanya%20produk." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>Chat WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-foto" aria-hidden="true">
+        <span class="hf hf-1"><img src="foto/kulkas-lg-gc-x257csew-instaview.jpg" alt="" width="160" height="160"></span>
+        <span class="hf hf-2"><img src="foto/ac-ariston-kios-9-r32-mudo.jpg" alt="" width="200" height="200"></span>
+        <span class="hf hf-3"><img src="foto/mc-lg-f2515snew1.jpg" alt="" width="140" height="140"></span>
+      </div>
+    </div>
+    <ul class="hero-poin">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20l-8-8V4h8l8 8Z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b><span id="hero-jumlah">Ratusan</span> produk</b><small>Harga jelas, langsung terlihat</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg><div><b>Bandingkan dulu</b><small>Pilih yang paling pas</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2l2.2 10.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><div><b>Pesan via WhatsApp</b><small>Isi keranjang, kirim sekali</small></div></li>
+    </ul>
   </div>
 </header>
 
-<div class="alat">
+<div class="alat" id="cari-produk">
   <div class="isi">
     <label class="kotak-cari">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1119,7 +1208,7 @@
     var k = e.target.closest("[data-ke-kat]");
     if (k) {
       var chip = elKategori.querySelector('.chip[data-kat="' + k.getAttribute("data-ke-kat").replace(/"/g, '\\"') + '"]');
-      if (chip) { chip.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      if (chip) { chip.click(); var kepala = document.querySelector("header.atas"); window.scrollTo({ top: kepala.offsetTop + kepala.offsetHeight, behavior: "smooth" }); }
       return;
     }
     if (e.target.closest("#lihat-semua")) { lihatSemua = true; buatPilihanMerek(); tampilkan(); }
@@ -1752,6 +1841,8 @@
       try { data = gabungTambahan(data, bacaCSV(teksTambahan)); } catch (e) { /* abaikan file tambahan yang rusak */ }
     }
     semuaProduk = siapkan(data);
+    var elJumlah = document.getElementById("hero-jumlah");
+    if (elJumlah && semuaProduk.length) elJumlah.textContent = semuaProduk.length.toLocaleString("id-ID");
     buatChipKategori();
     buatPilihanMerek();
     tampilkan();
