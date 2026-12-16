@@ -321,6 +321,7 @@
   }
   .stok { font-size: 12px; color: var(--teks-2); margin-bottom: 8px; }
   .stok.kosong { color: var(--merah); font-weight: 700; }
+  .stok.pesan { color: #c2410c; font-weight: 700; }
   .tombol-wa {
     margin-top: auto;
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -1104,7 +1105,8 @@
   function kartu(p) {
     var habis = p.stok === 0;
     var src = p.foto ? FOLDER_FOTO + encodeURI(p.foto) : FOTO_PENGGANTI;
-    var stok = p.stok === null ? "" :
+    var pesanDulu = /^\s*pesan dulu/i.test(p.keterangan || "");
+    var stok = p.stok === null ? (pesanDulu ? '<div class="stok pesan">Pesan dulu</div>' : "") :
       habis ? '<div class="stok kosong">Stok habis</div>' : '<div class="stok">Stok: ' + p.stok + '</div>';
     return '<article class="produk' + (habis ? " habis" : "") + '" data-id="' + aman(p.id) + '" tabindex="0" aria-label="Lihat detail ' + aman(p.nama) + '">' +
       '<div class="foto" style="--pastel:' + PASTEL[nomorWarna(p.merek.toLowerCase() || p.nama, PASTEL.length)] + '">' +
@@ -1287,6 +1289,7 @@
       html += '<h3 class="d-judul">Keterangan</h3><div class="d-kartu"><p class="d-ket">' + aman(p.keterangan) + '</p></div>';
     }
     if (p.stok !== null) html += '<p class="d-catatan">' + (habis ? "Stok sedang habis" : "Stok tersedia: " + p.stok) + '</p>';
+    else if (/^\s*pesan dulu/i.test(p.keterangan || "")) html += '<p class="d-catatan">Pesan dulu: barang dipesan dari supplier. Tanyakan estimasi ketersediaan lewat WhatsApp.</p>';
     html += '<p class="d-catatan">Harga dapat berubah sewaktu-waktu</p></div>';
     elDetailIsi.innerHTML = html;
     elDetailIsi.scrollTop = 0;
