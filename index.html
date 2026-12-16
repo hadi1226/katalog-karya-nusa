@@ -967,6 +967,7 @@
 
   var semuaProduk = [];
   var kategoriAktif = "";
+  var hanyaReady = false;   // tombol "Ready": sembunyikan barang berlabel Pesan dulu atau stok habis
   var ukuranAktif = "";
   var elUkuran = document.getElementById("ukuran");
 
@@ -1133,7 +1134,8 @@
   function buatChipKategori() {
     var daftar = [];
     semuaProduk.forEach(function (p) { if (daftar.indexOf(p.kategori) < 0) daftar.push(p.kategori); });
-    var html = '<button type="button" class="chip" data-kat="" aria-pressed="true">Semua</button>';
+    var html = '<button type="button" class="chip" data-kat="" aria-pressed="true">Semua</button>' +
+      '<button type="button" class="chip" style="--c-bg:#dcfce7;--c-fg:#166534" data-ready="1" aria-pressed="false">&#10003; Ready</button>';
     daftar.forEach(function (k, i) {
       var w = CHIP[i % CHIP.length];
       html += '<button type="button" class="chip" style="--c-bg:' + w[0] + ';--c-fg:' + w[1] + '" data-kat="' + aman(k) + '" aria-pressed="false">' + aman(k) + '</button>';
@@ -1145,12 +1147,13 @@
   function tampilkan() {
     var kata = elCari.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     // Beranda: belum memilih kategori, tidak mencari, dan belum menekan "Lihat semua produk"
-    if (!kategoriAktif && !kata.length && !merekAktif && !lihatSemua) { tampilkanBeranda(); return; }
+    if (!kategoriAktif && !kata.length && !merekAktif && !lihatSemua && !hanyaReady) { tampilkanBeranda(); return; }
     document.getElementById("pilihan").hidden = false;
     var hasil = semuaProduk.filter(function (p) {
       if (kategoriAktif && p.kategori !== kategoriAktif) return false;
       if (ukuranAktif && p.ukuran !== ukuranAktif) return false;
       if (merekAktif && p.merek !== merekAktif) return false;
+      if (hanyaReady && (p.stok === 0 || /^\s*pesan dulu/i.test(p.keterangan || ""))) return false;
       var gabung = (p.nama + " " + p.merek + " " + p.kategori + " " + p.ukuran + " " + p.keterangan).toLowerCase();
       return kata.every(function (k) { return gabung.indexOf(k) >= 0; });
     });
@@ -1747,10 +1750,18 @@
   elKategori.addEventListener("click", function (e) {
     var tombol = e.target.closest(".chip");
     if (!tombol) return;
+    if (tombol.hasAttribute("data-ready")) {
+      hanyaReady = !hanyaReady;
+      tombol.setAttribute("aria-pressed", hanyaReady ? "true" : "false");
+      catat("select_content", { content_type: "filter", content_id: hanyaReady ? "ready" : "semua" });
+      buatPilihanMerek();
+      tampilkan();
+      return;
+    }
     kategoriAktif = tombol.getAttribute("data-kat");
     if (!kategoriAktif) { lihatSemua = false; merekAktif = ""; }
     else catat("select_content", { content_type: "kategori", content_id: kategoriAktif });
-    elKategori.querySelectorAll(".chip").forEach(function (c) {
+    elKategori.querySelectorAll(".chip:not([data-ready])").forEach(function (c) {
       c.setAttribute("aria-pressed", c === tombol ? "true" : "false");
     });
     buatTabUkuran();
